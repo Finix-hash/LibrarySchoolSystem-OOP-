@@ -160,15 +160,32 @@ public class FileHandler {
     public static List<Loan> loadLoans() {
         List<Loan> loans = new ArrayList<>();
         for (String[] parts : loadRows(LOANS_FILE)) {
+            if (parts.length < 5) {
+                System.out.println("[File Warning] Skipping malformed loan row: " + String.join("|", parts));
+                continue;
+            }
             LocalDate returnDate = parts[4].isEmpty() ? null : LocalDate.parse(parts[4]);
             loans.add(new Loan(parts[0], parts[1], LocalDate.parse(parts[2]), LocalDate.parse(parts[3]), returnDate));
         }
         return loans;
     }
 
+
+    public static void recordPayment(String memberId, String memberName, double amount) {
+        appendRow(RECEIPTS_FILE,
+                safe(memberId),
+                safe(memberName),
+                String.format("%.2f", amount),
+                LocalDate.now().toString());
+    }
+
+    public static List<String[]> loadPayments() {
+        return loadRows(RECEIPTS_FILE);
+    }
+
     //-------------------------------RECEIPT--------------------------------------------
 
-    public static void
+    
 
 
 

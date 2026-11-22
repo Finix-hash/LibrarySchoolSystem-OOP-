@@ -56,7 +56,9 @@ public class Main {
         System.out.println("4. Add new book");
         System.out.println("5. View all books");
         System.out.println("6. Remove book");
-        System.out.println("7. Logout");
+        System.out.println("7. Record a payment (paid in person)");
+        System.out.println("8. Payment history");
+        System.out.println("9. Logout");
     }
 
     private static void printMemberMenu() {
@@ -98,6 +100,7 @@ public class Main {
             printStaffMenu();
             String choice = scanner.nextLine();
             switch (choice) {
+                
                 case "1":
                     Features.addNewMember(scanner);
                     break;
@@ -117,6 +120,12 @@ public class Main {
                     Features.removeBook(scanner);
                     break;
                 case "7":
+                    Features.payPenalty(scanner);
+                    break;
+                case "8":
+                    Features.viewPaymentHistory();
+                    break;
+                case "9":
                     System.out.println("Logging out...");
                     return;
                 default:
