@@ -2,7 +2,6 @@ package Data;
 import model.Book;
 import model.FacultyMember;
 import model.LibraryMember;
-import model.Loan;
 import model.StudentMember;
 
 import java.io.File;
@@ -13,14 +12,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.time.LocalDate;
 
 
 public class FileHandler {
     private static final String STAFF_FILE = "staff.txt";
     private static final String BOOKS_FILE = "books.txt";
-    private static final String LOANS_FILE = "loans.txt";
-    private static final String RECEIPTS_FILE = "receipts.txt";
     private static final String MEMBERS_FILE = "members.txt";
     private static final String DELIMITER = "\\|";
 
@@ -106,6 +102,38 @@ public class FileHandler {
         saveMember(members);
     }
 
+    public static LibraryMember loadMembers(String memberId, String password) {
+        if (memberId == null || password == null) {
+            return null;
+        }
+        String id = memberId.trim();
+        String pass = password.trim();
+        for (LibraryMember member : loadMembers()) {
+            if (member.getMemberID().equals(id) && member.verifyPassword(pass)) {
+                return member;
+            }
+        }
+        return null;
+    }
+
+    public static List<LibraryMember> searchMembers(String keyword) {
+        List<LibraryMember> results = new ArrayList<>();
+        if (keyword == null) {
+            return results;
+        }
+        String key = keyword.trim().toLowerCase();
+        if (key.isEmpty()) {
+            return results;
+        }
+        for (LibraryMember member : loadMembers()) {
+            if (member.getMemberID().toLowerCase().contains(key)
+                    || member.getName().toLowerCase().contains(key)) {
+                results.add(member);
+            }
+        }
+        return results;
+    }
+
     private static String memberType(LibraryMember member) {
         if (member instanceof StudentMember) {
             return "STUDENT";
@@ -126,7 +154,6 @@ public class FileHandler {
                 return new LibraryMember(parts[1], parts[2], parts[3], 0.0);
         }
     }
-    
     //--------------------------------------BOOKS--------------------------------------
 
     public static void saveBook(String title, String author, String isbn, int availableCopies) {
@@ -136,7 +163,15 @@ public class FileHandler {
     public static List<Book> loadBooks() {
         List<Book> books = new ArrayList<>();
         for (String[] parts : loadRows(BOOKS_FILE)) {
-            books.add(new Book(parts[0], parts[1], parts[2], Integer.parseInt(parts[3])));
+            if (parts.length < 4) {
+                System.out.println("[File Warning] Skipping malformed book row: " + String.join("|", parts));
+                continue;
+            }
+            try {
+                books.add(new Book(parts[0], parts[1], parts[2], Integer.parseInt(parts[3])));
+            } catch (NumberFormatException e) {
+                System.out.println("[File Warning] Skipping malformed book row: " + String.join("|", parts));
+            }
         }
         return books;
     }
@@ -149,47 +184,22 @@ public class FileHandler {
         writeLines(BOOKS_FILE, lines);
     }
 
-    
-    //--------------------------------------LOANS--------------------------------------
-
-    public static void saveLoan(Loan loan) {
-        appendRow(LOANS_FILE, safe(loan.getMemberId()), safe(loan.getIsbn()), loan.getBorrowDate().toString(), loan.getDueDate().toString(), loan.getReturnDate() == null ? "" : loan.getReturnDate().toString());
-
-    }
-
-    public static List<Loan> loadLoans() {
-        List<Loan> loans = new ArrayList<>();
-        for (String[] parts : loadRows(LOANS_FILE)) {
-            if (parts.length < 5) {
-                System.out.println("[File Warning] Skipping malformed loan row: " + String.join("|", parts));
-                continue;
-            }
-            LocalDate returnDate = parts[4].isEmpty() ? null : LocalDate.parse(parts[4]);
-            loans.add(new Loan(parts[0], parts[1], LocalDate.parse(parts[2]), LocalDate.parse(parts[3]), returnDate));
+    public static List<Book> searchBooks(String keyword) {
+        List<Book> results = new ArrayList<>();
+        if (keyword == null) {
+            return results;
         }
-        return loans;
+        String key = keyword.trim().toLowerCase();
+        if (key.isEmpty()) {
+            return results;
+        }
+        for (Book book : loadBooks()) {
+            if (book.getTitle().toLowerCase().contains(key)
+                    || book.getAuthor().toLowerCase().contains(key)
+                    || book.getIsbn().toLowerCase().contains(key)) {
+                results.add(book);
+            }
+        }
+        return results;
     }
-
-
-    public static void recordPayment(String memberId, String memberName, double amount) {
-        appendRow(RECEIPTS_FILE,
-                safe(memberId),
-                safe(memberName),
-                String.format("%.2f", amount),
-                LocalDate.now().toString());
-    }
-
-    public static List<String[]> loadPayments() {
-        return loadRows(RECEIPTS_FILE);
-    }
-
-    //-------------------------------RECEIPT--------------------------------------------
-
-    
-
-
-
-
-
-    
 }

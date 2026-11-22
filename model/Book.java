@@ -35,21 +35,6 @@ public class Book
         return availableCopies;
     }
 
-    public boolean borrowCopy()
-    {
-        if(availableCopies > 0)
-        {
-            availableCopies--;
-            return true;
-        }
-        return false;
-    }
-
-    public void returnCopy()
-    {
-        availableCopies++;
-    }
-
     public void addCopy(int count)
     {
         if(count >= 0)

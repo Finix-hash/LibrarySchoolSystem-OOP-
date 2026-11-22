@@ -56,8 +56,8 @@ public class Main {
         System.out.println("4. Add new book");
         System.out.println("5. View all books");
         System.out.println("6. Remove book");
-        System.out.println("7. Record a payment (paid in person)");
-        System.out.println("8. Payment history");
+        System.out.println("7. Search books");
+        System.out.println("8. Search members");
         System.out.println("9. Logout");
     }
 
@@ -65,9 +65,7 @@ public class Main {
         System.out.println();
         System.out.println("--- MEMBER MENU ---");
         System.out.println("1. View available books");
-        System.out.println("2. Borrow a book");
-        System.out.println("3. Return a book");
-        System.out.println("4. Logout");
+        System.out.println("2. Logout");
     }
 
 
@@ -120,10 +118,10 @@ public class Main {
                     Features.removeBook(scanner);
                     break;
                 case "7":
-                    Features.payPenalty(scanner);
+                    Features.searchBooks(scanner);
                     break;
                 case "8":
-                    Features.viewPaymentHistory();
+                    Features.searchMembers(scanner);
                     break;
                 case "9":
                     System.out.println("Logging out...");
@@ -144,11 +142,10 @@ public class Main {
         String memberId = scanner.nextLine();
         System.out.print("Enter Password: ");
         String password = scanner.nextLine();
-        for (LibraryMember member : FileHandler.loadMembers()) {
-            if (member.getMemberID().equals(memberId) && member.verifyPassword(password)) {
-                System.out.println("Login successful! Welcome, " + member.getName() + ".");
-                return member;
-            }
+        LibraryMember member = FileHandler.loadMembers(memberId, password);
+        if (member != null) {
+            System.out.println("Login successful! Welcome, " + member.getName() + ".");
+            return member;
         }
         System.out.println("Invalid Member ID or Password. Access denied.");
         return null;
@@ -163,12 +160,6 @@ public class Main {
                     System.out.println("Member features are under development.");
                     break;
                 case "2":
-                    System.out.println("Member features are under development.");
-                    break;
-                case "3":
-                    System.out.println("Member features are under development.");
-                    break;
-                case "4":
                     System.out.println("Logging out...");
                     return;
                 default:
