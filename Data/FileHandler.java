@@ -1,0 +1,178 @@
+package Data;
+import model.Book;
+import model.FacultyMember;
+import model.LibraryMember;
+import model.Loan;
+import model.StudentMember;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.time.LocalDate;
+
+
+public class FileHandler {
+    private static final String STAFF_FILE = "staff.txt";
+    private static final String BOOKS_FILE = "books.txt";
+    private static final String LOANS_FILE = "loans.txt";
+    private static final String RECEIPTS_FILE = "receipts.txt";
+    private static final String MEMBERS_FILE = "members.txt";
+    private static final String DELIMITER = "\\|";
+
+    //--------------------------------------HELPERS--------------------------------------
+
+    
+    private static List<String[]> loadRows(String fileName) {
+        List<String[]> rows = new ArrayList<>();
+        File file = new File(fileName);
+        if (!file.exists()) {
+            return rows;
+        }
+        try (Scanner in = new Scanner(file, StandardCharsets.UTF_8)) {
+            while (in.hasNextLine()) {
+                String line = in.nextLine().trim();
+                if (!line.isEmpty()) {
+                    rows.add(line.split(DELIMITER, -1));
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("[File Error] Could not load " + fileName + ": " + e.getMessage());
+        }
+        return rows;
+    }
+
+    
+    private static void writeLines(String fileName, List<String> lines) {
+        try (PrintWriter out = new PrintWriter(fileName, StandardCharsets.UTF_8)) {
+            for (String line : lines) {
+                out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("[File Error] Could not save " + fileName + ": " + e.getMessage());
+        }
+    }
+
+    
+    private static void appendRow(String fileName, String... fields) {
+        try (FileWriter writer = new FileWriter(fileName, true)) {
+            writer.write(String.join("|", fields) + "\n");
+        } catch (IOException e) {
+            System.out.println("[File Error] Could not save " + fileName + ": " + e.getMessage());
+        }
+    }
+
+    private static String safe(String s) {
+        return s == null ? "" : s.trim();
+    }
+
+    //--------------------------------------STAFF--------------------------------------
+    
+    public static List<String[]> loadStaff() {
+        return loadRows(STAFF_FILE);
+    }
+
+    //--------------------------------------MEMBERS--------------------------------------
+
+    public static void saveMember(List<LibraryMember> members) {
+        List<String> lines = new ArrayList<>();
+        for (LibraryMember member : members) {
+            lines.add(String.join("|",
+                    memberType(member),
+                    safe(member.getName()),
+                    safe(member.getMemberID()),
+                    safe(member.getPassword())));
+        }
+        writeLines(MEMBERS_FILE, lines);
+    }
+
+    public static List<LibraryMember> loadMembers() {
+        List<LibraryMember> members = new ArrayList<>();
+        for (String[] parts : loadRows(MEMBERS_FILE)) {
+            if (parts.length < 4) {
+                System.out.println("[File Warning] Skipping malformed member row: " + String.join("|", parts));
+                continue;
+            }
+            members.add(createMember(parts));
+        }
+        return members;
+    }
+
+    public static void rewriteMembers(List<LibraryMember> members) {
+        saveMember(members);
+    }
+
+    private static String memberType(LibraryMember member) {
+        if (member instanceof StudentMember) {
+            return "STUDENT";
+        }
+        if (member instanceof FacultyMember) {
+            return "FACULTY";
+        }
+        return "MEMBER";
+    }
+
+    private static LibraryMember createMember(String[] parts) {
+        switch (parts[0].toUpperCase()) {
+            case "STUDENT":
+                return new StudentMember(parts[1], parts[2], parts[3], 0.0);
+            case "FACULTY":
+                return new FacultyMember(parts[1], parts[2], parts[3], 0.0);
+            default:
+                return new LibraryMember(parts[1], parts[2], parts[3], 0.0);
+        }
+    }
+    
+    //--------------------------------------BOOKS--------------------------------------
+
+    public static void saveBook(String title, String author, String isbn, int availableCopies) {
+        appendRow(BOOKS_FILE, safe(title), safe(author), safe(isbn), String.valueOf(availableCopies));
+    }
+
+    public static List<Book> loadBooks() {
+        List<Book> books = new ArrayList<>();
+        for (String[] parts : loadRows(BOOKS_FILE)) {
+            books.add(new Book(parts[0], parts[1], parts[2], Integer.parseInt(parts[3])));
+        }
+        return books;
+    }
+
+    public static void rewriteBooks(List<Book> books) {
+        List<String> lines = new ArrayList<>();
+        for (Book book : books) {
+            lines.add(String.join("|", safe(book.getTitle()), safe(book.getAuthor()), safe(book.getIsbn()), String.valueOf(book.getAvailableCopies())));
+        }
+        writeLines(BOOKS_FILE, lines);
+    }
+
+    
+    //--------------------------------------LOANS--------------------------------------
+
+    public static void saveLoan(Loan loan) {
+        appendRow(LOANS_FILE, safe(loan.getMemberId()), safe(loan.getIsbn()), loan.getBorrowDate().toString(), loan.getDueDate().toString(), loan.getReturnDate() == null ? "" : loan.getReturnDate().toString());
+
+    }
+
+    public static List<Loan> loadLoans() {
+        List<Loan> loans = new ArrayList<>();
+        for (String[] parts : loadRows(LOANS_FILE)) {
+            LocalDate returnDate = parts[4].isEmpty() ? null : LocalDate.parse(parts[4]);
+            loans.add(new Loan(parts[0], parts[1], LocalDate.parse(parts[2]), LocalDate.parse(parts[3]), returnDate));
+        }
+        return loans;
+    }
+
+    //-------------------------------RECEIPT--------------------------------------------
+
+    public static void
+
+
+
+
+
+    
+}
