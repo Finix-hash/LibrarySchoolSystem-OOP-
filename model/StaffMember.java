@@ -32,5 +32,4 @@ public class StaffMember
     {
         return this.password.equals(inputPassword);
     }
-
-} 
+}

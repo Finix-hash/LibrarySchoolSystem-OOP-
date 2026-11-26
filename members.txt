@@ -1,1 +1,4 @@
-MEMBER|Dave|200626|Lyka
+FACULTY|Jhon David G. Adlawon|202601|Lyka
+STUDENT|Kimberly Mae D. Pelinia|202602|Jungkook
+STUDENT|Mariechie P. Tagayon|202603|Jay
+FACULTY|Jerome Austria|202604|OOP

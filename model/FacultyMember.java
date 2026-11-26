@@ -1,4 +1,5 @@
 package model;
+
 public class FacultyMember extends LibraryMember
 {
     public FacultyMember (String name, String memberId, String password, double penaltyBalance)
@@ -6,7 +7,6 @@ public class FacultyMember extends LibraryMember
         super(name, memberId, password, penaltyBalance);
     }
 
-    
     public int getBorrowLimit()
     {
         return 10;

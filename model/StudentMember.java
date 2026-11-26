@@ -10,5 +10,5 @@ public class StudentMember extends LibraryMember
     public int getMaxBorrowLimit()
     {
         return 3;
-    }   
+    }
 }
