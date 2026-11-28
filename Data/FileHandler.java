@@ -18,6 +18,7 @@ public class FileHandler
     private static final String STAFF_FILE = "staff.txt";
     private static final String BOOKS_FILE = "books.txt";
     private static final String MEMBERS_FILE = "members.txt";
+    private static final String BORROWS_FILE = "borrows.txt";
     private static final String DELIMITER = "\\|";
 
 
@@ -70,7 +71,8 @@ public class FileHandler
         try (FileWriter writer = new FileWriter(fileName, true))
         {
             writer.write(String.join("|", fields) + "\n");
-        } catch (IOException e)
+        }
+        catch (IOException e)
         {
             System.out.println("[File Error] Could not save " + fileName + ": " + e.getMessage());
         }
@@ -96,7 +98,7 @@ public class FileHandler
         for (LibraryMember member : members)
         {
             lines.add(String.join("|", memberType(member), safe(member.getName()),
-            safe(member.getMemberID()), safe(member.getPassword())));
+            safe(member.getMemberID()), safe(member.getPassword()), String.valueOf(member.getPenaltyBalance())));
         }
         writeLines(MEMBERS_FILE, lines);
     }
@@ -177,22 +179,40 @@ public class FileHandler
 
     private static LibraryMember createMember(String[] parts)
     {
-        switch (parts[0].toUpperCase())
+        double penalty = 0.0;
+        if (parts.length >= 5)
+        {
+            try
+            {
+                penalty = Double.parseDouble(parts[4].trim());
+            }
+            catch (NumberFormatException e)
+            {
+                penalty = 0.0;
+            }
+        }
+
+        switch (parts[0].trim().toUpperCase())
         {
             case "STUDENT":
-                return new StudentMember(parts[1], parts[2], parts[3], 0.0);
+                return new StudentMember(parts[1], parts[2], parts[3], penalty);
             case "FACULTY":
-                return new FacultyMember(parts[1], parts[2], parts[3], 0.0);
+                return new FacultyMember(parts[1], parts[2], parts[3], penalty);
             default:
-                return new LibraryMember(parts[1], parts[2], parts[3], 0.0);
+                return new LibraryMember(parts[1], parts[2], parts[3], penalty);
         }
     }
 
 
     //--------------------------------------BOOKS--------------------------------------
+    public static void saveBook(String title, String author, String isbn, int availableCopies, int totalCopies)
+    {
+        appendRow(BOOKS_FILE, safe(title), safe(author), safe(isbn), String.valueOf(availableCopies), String.valueOf(totalCopies));
+    }
+
     public static void saveBook(String title, String author, String isbn, int availableCopies)
     {
-        appendRow(BOOKS_FILE, safe(title), safe(author), safe(isbn), String.valueOf(availableCopies));
+        saveBook(title, author, isbn, availableCopies, availableCopies);
     }
 
     public static List<Book> loadBooks()
@@ -207,7 +227,9 @@ public class FileHandler
             }
             try
             {
-                books.add(new Book(parts[0], parts[1], parts[2], Integer.parseInt(parts[3])));
+                int available = Integer.parseInt(parts[3]);
+                int total = (parts.length >= 5) ? Integer.parseInt(parts[4]) : available;
+                books.add(new Book(parts[0], parts[1], parts[2], available, total));
             }
             catch (NumberFormatException e)
             {
@@ -223,7 +245,7 @@ public class FileHandler
         for (Book book : books)
         {
             lines.add(String.join("|", safe(book.getTitle()), safe(book.getAuthor()),
-            safe(book.getIsbn()), String.valueOf(book.getAvailableCopies())));
+            safe(book.getIsbn()), String.valueOf(book.getAvailableCopies()), String.valueOf(book.getTotalCopies())));
         }
         writeLines(BOOKS_FILE, lines);
     }
@@ -249,5 +271,27 @@ public class FileHandler
             }
         }
         return results;
+    }
+
+
+//--------------------------------------BORROWS--------------------------------------
+    public static List<String[]> loadBorrowRecords()
+    {
+        return loadRows(BORROWS_FILE);
+    }
+
+    public static void addBorrowRecord(String memberId, String isbn, String bookTitle, String status)
+    {
+        appendRow(BORROWS_FILE, safe(memberId), safe(isbn), safe(bookTitle), safe(status));
+    }
+
+    public static void rewriteBorrowRecords(List<String[]> records)
+    {
+        List<String> lines = new ArrayList<>();
+        for (String[] r : records)
+        {
+            lines.add(String.join("|", r));
+        }
+        writeLines(BORROWS_FILE, lines);
     }
 }

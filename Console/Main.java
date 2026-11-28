@@ -57,13 +57,15 @@ public class Main
         System.out.println("1. Add new member");
         System.out.println("2. Remove member");
         System.out.println("3. View all members");
+        System.out.println("4. Search members");
+        System.out.println("5. Manage members");
         System.out.println("------------------------");
-        System.out.println("4. Add new book");
-        System.out.println("5. View all books");
-        System.out.println("6. Remove book");
-        System.out.println("7. Search books");
-        System.out.println("8. Search members");
-        System.out.println("9. Logout");
+        System.out.println("6. Add new book");
+        System.out.println("7. Remove book");
+        System.out.println("8. View all books");
+        System.out.println("9. Search books");
+        System.out.println("10. Manage books");
+        System.out.println("11. Logout");
     }
 
     private static void printMemberMenu()
@@ -72,8 +74,9 @@ public class Main
         System.out.println("1. View available books");
         System.out.println("2. Search for a book");
         System.out.println("3. View profile");
-        System.out.println("4. Change password");
-        System.out.println("5. Logout");
+        System.out.println("4. View activity");
+        System.out.println("5. Change password");
+        System.out.println("6. Logout");
     }
 
 
@@ -121,21 +124,27 @@ public class Main
                     Features.viewAllMembers();
                     break;
                 case "4":
-                    Features.addNewBook(scanner);
-                    break;
-                case "5":
-                    Features.viewAllBooks();
-                    break;
-                case "6":
-                    Features.removeBook(scanner);
-                    break;
-                case "7":
-                    Features.searchBooks(scanner);
-                    break;
-                case "8":
                     Features.searchMembers(scanner);
                     break;
+                case "5":
+                    Features.manageMembers(scanner);
+                    break;
+                case "6":
+                    Features.addNewBook(scanner);
+                    break;
+                case "7":
+                    Features.removeBook(scanner);
+                    break;
+                case "8":
+                    Features.viewAllBooks();
+                    break;
                 case "9":
+                    Features.searchBooks(scanner);
+                    break;
+                case "10":
+                    Features.manageBooks(scanner);
+                    break;
+                case "11":
                     System.out.println("Logging out...");
                     return;
                 default:
@@ -174,7 +183,7 @@ public class Main
             switch (choice)
             {
                 case "1":
-                    Features.viewAllBooks();
+                    Features.viewAvailableBooks();
                     break;
                 case "2":
                     Features.searchBooks(scanner);
@@ -183,9 +192,12 @@ public class Main
                     Features.viewProfile(member);
                     break;
                 case "4":
-                    member = Features.changePassword(scanner, member);
+                    Features.viewActivity(member);
                     break;
                 case "5":
+                    member = Features.changePassword(scanner, member);
+                    break;
+                case "6":
                     System.out.println("Logging out...");
                     return;
                 default:
