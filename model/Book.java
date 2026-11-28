@@ -6,13 +6,15 @@ public class Book
     private String author;
     private String isbn;
     private int availableCopies;
+    private int totalCopies;
 
-    public Book(String title, String author, String isbn, int availableCopies)
+    public Book(String title, String author, String isbn, int availableCopies, int totalCopies)
     {
         this.title = title;
         this.author = author;
         this.isbn = isbn;
         this.availableCopies = availableCopies;
+        this.totalCopies = totalCopies;
     }
     
     public String getTitle()
@@ -35,11 +37,26 @@ public class Book
         return availableCopies;
     }
 
+    public int getTotalCopies()
+    {
+        return totalCopies;
+    }
+
+    public void setAvailableCopies(int availableCopies)
+    {
+        this.availableCopies = availableCopies;
+    }
+
+    public void setTotalCopies(int totalCopies)
+    {
+        this.totalCopies = totalCopies;
+    }
+
     public void addCopy(int count)
     {
         if(count >= 0)
         {
-            availableCopies += count;
+            totalCopies += count;
         }
     }
 }
