@@ -1,3 +1,203 @@
 TOOTHBRUSH|KIM PELINIA|2|4|4
 aved the goat|123|5|7|7
 Heaven Official's Blessing|Mo Xiang Tong Xiu|67|4|5
+Alice's Adventures in Wonderland|Lewis Carroll|LIB-0001|3|4
+A Christmas Carol|Charles Dickens|LIB-0002|4|6
+The Picture of Dorian Gray|Oscar Wilde|LIB-0003|5|5
+The Scarlet Letter|Nathaniel Hawthorne|LIB-0004|6|7
+Robinson Crusoe|Daniel Defoe|LIB-0005|7|9
+Emma|Jane Austen|LIB-0006|8|8
+Frankenstein; or, The Modern Prometheus|Mary Shelley|LIB-0007|2|3
+A Tale of Two Cities|Charles Dickens|LIB-0008|3|5
+The Wonderful Wizard of Oz|L. Frank Baum|LIB-0009|4|4
+Treasure Island|Robert Louis Stevenson|LIB-0010|5|6
+Othello|William Shakespeare|LIB-0011|6|8
+Dracula|Bram Stoker|LIB-0012|7|7
+Gulliver's Travels|Jonathan Swift|LIB-0013|8|9
+Don Quijote de la Mancha|Miguel de Cervantes Saavedra|LIB-0014|2|4
+The Art of War|å­æ­¦ (Sun Tzu)|LIB-0015|3|3
+A Study in Scarlet|Arthur Conan Doyle|LIB-0016|4|5
+The Wind in the Willows|Kenneth Grahame|LIB-0017|5|7
+Anna Karenina|Leo Tolstoy|LIB-0018|6|6
+The Hound of the Baskervilles|Arthur Conan Doyle|LIB-0019|7|8
+The Great Gatsby|F. Scott Fitzgerald|LIB-0020|8|10
+Three Men in a Boat|Jerome K. Jerome|LIB-0021|2|2
+The Adventures of Sherlock Holmes [12 stories]|Arthur Conan Doyle|LIB-0022|3|4
+á¼¸Î»Î¹Î¬Ï|á½Î¼Î·ÏÎ¿Ï|LIB-0023|4|6
+Candide|Voltaire|LIB-0024|5|5
+á½Î´ÏÏÏÎµÎ¹Î±|á½Î¼Î·ÏÎ¿Ï|LIB-0025|6|7
+The Moonstone|Wilkie Collins|LIB-0026|7|9
+Dubliners|James Joyce|LIB-0027|8|8
+The Railway Children|Edith Nesbit|LIB-0028|2|3
+My Antonia|Willa Cather|LIB-0029|3|5
+The Tempest|William Shakespeare|LIB-0030|4|4
+A Portrait of the Artist as a Young Man|James Joyce|LIB-0031|5|6
+A Room with a View|E. M. Forster|LIB-0032|6|8
+The Princess and the Goblin|George MacDonald|LIB-0033|7|7
+1984|George Orwell|LIB-0034|8|9
+Brave New World|Aldous Huxley|LIB-0035|2|4
+War and Peace|Leo Tolstoy|LIB-0036|3|3
+Alice's Adventures in Wonderland / Through the Looking Glass|Lewis Carroll|LIB-0037|4|5
+Meditations|Marcus Aurelius|LIB-0038|5|7
+Silas Marner|George Eliot|LIB-0039|6|6
+The Prisoner of Zenda|Anthony Hope|LIB-0040|7|8
+The Prophet|Kahlil Gibran|LIB-0041|8|10
+Women in Love|D. H. Lawrence|LIB-0042|2|2
+The Turn of the Screw|Henry James|LIB-0043|3|4
+The Complete Life and Adventures of Santa Claus|L. Frank Baum|LIB-0044|4|6
+Metamorphoses|Ovid|LIB-0045|5|5
+The Beautiful and Damned|F. Scott Fitzgerald|LIB-0046|6|7
+The Princess and Curdie|George MacDonald|LIB-0047|7|9
+The Hobbit|J.R.R. Tolkien|LIB-0048|8|8
+Ivanhoe|Sir Walter Scott|LIB-0049|2|3
+The Stranger|Albert Camus|LIB-0050|3|5
+Barchester Towers|Anthony Trollope|LIB-0051|4|4
+Confessions|Augustine of Hippo|LIB-0052|5|6
+Inferno|Dante Alighieri|LIB-0053|6|8
+Peter Pan|J. M. Barrie|LIB-0054|7|7
+Old Goriot|Honore de Balzac|LIB-0055|8|9
+Under the Greenwood Tree or, The Mellstock quire|Thomas Hardy|LIB-0056|2|4
+Bleak House|Charles Dickens|LIB-0057|3|3
+Le rouge et le noir|Stendhal|LIB-0058|4|5
+The Brothers Karamazov|Fyodor Dostoevsky|LIB-0059|5|7
+The Financier|Theodore Dreiser|LIB-0060|6|6
+The Secret Agent|Joseph Conrad|LIB-0061|7|8
+Tender is the Night|F. Scott Fitzgerald|LIB-0062|8|10
+Anthem|Ayn Rand|LIB-0063|2|2
+Of Mice and Men|John Steinbeck|LIB-0064|3|4
+Il Paradiso|Dante Alighieri|LIB-0065|4|6
+The Private Memoirs and Confessions of A Justified Sinner (With A Detail of Curious Traditionary Facts, And Other Evidence, By The Editor)|James Hogg|LIB-0066|5|5
+MAIN STREET|Sinclair Lewis|LIB-0067|6|7
+Maggie, a girl of the streets|Stephen Crane|LIB-0068|7|9
+Plays (36)|William Shakespeare|LIB-0069|8|8
+The Tragedy of Pudd'nhead Wilson|Mark Twain|LIB-0070|2|3
+Gorin no sho|Miyamoto Musashi|LIB-0071|3|5
+The Ambassadors|Henry James|LIB-0072|4|4
+A Passage to India|E. M. Forster|LIB-0073|5|6
+Washington Square|Henry James|LIB-0074|6|8
+The Sun Also Rises|Ernest Hemingway|LIB-0075|7|7
+To Kill a Mockingbird|Harper Lee|LIB-0076|8|9
+Works [37 plays, 6 poems, sonnets]|William Shakespeare|LIB-0077|2|4
+Siddhartha|Hermann Hesse|LIB-0078|3|3
+Fathers and Sons|Ivan Turgenev|LIB-0079|4|5
+The Catcher in the Rye|J. D. Salinger|LIB-0080|5|7
+The Time Machine|H. G. Wells|LIB-0081|6|6
+The Lost World|Arthur Conan Doyle|LIB-0082|7|8
+The Jewel of Seven Stars|Bram Stoker|LIB-0083|8|10
+The Iron Heel|Jack London|LIB-0084|2|2
+Flatland|Edwin Abbott Abbott|LIB-0085|3|4
+The Invisible Man|H. G. Wells|LIB-0086|4|6
+The War of the Worlds|H. G. Wells|LIB-0087|5|5
+A Princess of Mars|Edgar Rice Burroughs|LIB-0088|6|7
+The Napoleon of Notting Hill|Gilbert Keith Chesterton|LIB-0089|7|9
+The Last Man|Mary Shelley|LIB-0090|8|8
+Le Tour du Monde en Quatre-Vingts Jours|Jules Verne|LIB-0091|2|3
+The warlord of Mars #3|Edgar Rice Burroughs|LIB-0092|3|5
+Vingt mille lieues sous les mers|Jules Verne|LIB-0093|4|4
+The Strange Case of Dr. Jekyll and Mr. Hyde|Robert Louis Stevenson|LIB-0094|5|6
+The description of a new world|Margaret Cavendish, Duchess of Newcastle|LIB-0095|6|8
+News from nowhere, or, An epoch of rest, being some chapters from a utopian romance|William Morris|LIB-0096|7|7
+The Poison Belt|Arthur Conan Doyle|LIB-0097|8|9
+The Gods of Mars|Edgar Rice Burroughs|LIB-0098|2|4
+The Chessmen of Mars|Edgar Rice Burroughs|LIB-0099|3|3
+The Machine Stops|E. M. Forster|LIB-0100|4|5
+The Island of Dr. Moreau|H. G. Wells|LIB-0101|5|7
+Gullivar of Mars|Edwin Lester Linden Arnold|LIB-0102|6|6
+After London|Richard Jefferies|LIB-0103|7|8
+Fahrenheit 451|Ray Bradbury|LIB-0104|8|10
+The Coming Race|Edward Bulwer Lytton, Baron Lytton|LIB-0105|2|2
+The wood beyond the world|William Morris|LIB-0106|3|4
+The king of the Golden River; or, The black brothers|John Ruskin|LIB-0107|4|6
+The Moon Pool|A. Merritt|LIB-0108|5|5
+At the Earth's Core|Edgar Rice Burroughs|LIB-0109|6|7
+In the days of the comet|H. G. Wells|LIB-0110|7|9
+We|Yevgeny Zamyatin|LIB-0111|8|8
+From the Earth to the Moon|Jules Verne|LIB-0112|2|3
+Voyage au Centre de la Terre|Jules Verne|LIB-0113|3|5
+Thuvia, Maid of Mars|Edgar Rice Burroughs|LIB-0114|4|4
+When the Sleeper Awakes|H. G. Wells|LIB-0115|5|6
+The food of the gods and how it came to earth|H. G. Wells|LIB-0116|6|8
+The Beasts of Tarzan (Classic Ace SF, F-203)|Edgar Rice Burroughs|LIB-0117|7|7
+When the World Shook|H. Rider Haggard|LIB-0118|8|9
+The Handmaid's Tale|Margaret Atwood|LIB-0119|2|4
+It Can't Happen Here|Sinclair Lewis|LIB-0120|3|3
+Dune|Frank Herbert|LIB-0121|4|5
+R.U.R. and The insect play|Karel CÌapek|LIB-0122|5|7
+A Clockwork Orange|Anthony Burgess|LIB-0123|6|6
+The Hunger Games|Suzanne Collins|LIB-0124|7|8
+Slaughterhouse-Five|Kurt Vonnegut|LIB-0125|8|10
+A Fighting Man Of Mars|Edgar Rice Burroughs|LIB-0126|2|2
+The Martian Chronicles|Ray Bradbury|LIB-0127|3|4
+A Game of Thrones|George R. R. Martin|LIB-0128|4|6
+The Master Mind of Mars|Edgar Rice Burroughs|LIB-0129|5|5
+The Hitchhiker's Guide to the Galaxy|Douglas Adams|LIB-0130|6|7
+Armageddon 2419 AD|Philip Francis Nowlan|LIB-0131|7|9
+Charlie and the Great Glass Elevator|Roald Dahl|LIB-0132|8|8
+On the Beach|Nevil Shute|LIB-0133|2|3
+Catching Fire|Suzanne Collins|LIB-0134|3|5
+2001|Arthur C. Clarke|LIB-0135|4|4
+Synthetic Men of Mars|Edgar Rice Burroughs|LIB-0136|5|6
+The First Men in the Moon|H. G. Wells|LIB-0137|6|8
+Cinq semaines en ballon|Jules Verne|LIB-0138|7|7
+A strange manuscript found in a copper cylinder|James De Mille|LIB-0139|8|9
+Swords of Mars|Edgar Rice Burroughs|LIB-0140|2|4
+Little Fuzzy|H. Beam Piper|LIB-0141|3|3
+Llana of Gathol (Mars #10)|Edgar Rice Burroughs|LIB-0142|4|5
+A Wrinkle in Time|Madeleine L'Engle|LIB-0143|5|7
+The Giver|Lois Lowry|LIB-0144|6|6
+The house behind the cedars|Charles Waddell Chesnutt|LIB-0145|7|8
+Ender's Game|Orson Scott Card|LIB-0146|8|10
+The ship of Ishtar|A. Merritt|LIB-0147|2|2
+Lord of the World|Robert Hugh Benson|LIB-0148|3|4
+A Modern Utopia|H. G. Wells|LIB-0149|4|6
+Dune Messiah|Frank Herbert|LIB-0150|5|5
+Foundation|Isaac Asimov|LIB-0151|6|7
+I, Robot|Isaac Asimov|LIB-0152|7|9
+Mockingjay|Suzanne Collins|LIB-0153|8|8
+The water of the Wondrous isles|William Morris|LIB-0154|2|3
+A Midsummer Night's Dream|William Shakespeare|LIB-0155|3|5
+The Prince|Niccolo Machiavelli|LIB-0156|4|4
+Through the Looking-Glass|Lewis Carroll|LIB-0157|5|6
+Five Children and It|Edith Nesbit|LIB-0158|6|8
+Le avventure di Pinocchio|Carlo Collodi|LIB-0159|7|7
+The Marvelous Land of Oz|L. Frank Baum|LIB-0160|8|9
+Ozma of Oz|L. Frank Baum|LIB-0161|2|4
+The Little Prince|Antoine de Saint-Exupery|LIB-0162|3|3
+The Emerald City of Oz|L. Frank Baum|LIB-0163|4|5
+Dorothy and the Wizard in Oz|L. Frank Baum|LIB-0164|5|7
+The Lost Princess of Oz|L. Frank Baum|LIB-0165|6|6
+The Story of the Amulet|Edith Nesbit|LIB-0166|7|8
+The Road to Oz|L. Frank Baum|LIB-0167|8|10
+The Sea Fairies|L. Frank Baum|LIB-0168|2|2
+Baum's American Fairy Tales|L. Frank Baum|LIB-0169|3|4
+Sky Island|L. Frank Baum|LIB-0170|4|6
+The Scarecrow of Oz|L. Frank Baum|LIB-0171|5|5
+The Patchwork Girl of Oz|L. Frank Baum|LIB-0172|6|7
+The Magic of Oz|L. Frank Baum|LIB-0173|7|9
+Tik-Tok of Oz|L. Frank Baum|LIB-0174|8|8
+Rinkitink in Oz|L. Frank Baum|LIB-0175|2|3
+The Enchanted Castle|Edith Nesbit|LIB-0176|3|5
+Phantastes|George MacDonald|LIB-0177|4|4
+The Tin Woodman of Oz|L. Frank Baum|LIB-0178|5|6
+Glinda of Oz|L. Frank Baum|LIB-0179|6|8
+The Magic City|Edith Nesbit|LIB-0180|7|7
+The Phoenix and the Carpet|Edith Nesbit|LIB-0181|8|9
+Harry Potter and the Philosopher's Stone|J. K. Rowling|LIB-0182|2|4
+Against the Grain|Joris-Karl Huysmans|LIB-0183|3|3
+Puck of Pook's Hill|Rudyard Kipling|LIB-0184|4|5
+The Fellowship of the Ring|J.R.R. Tolkien|LIB-0185|5|7
+Harry Potter and the Chamber of Secrets|J. K. Rowling|LIB-0186|6|6
+The Two Towers|J.R.R. Tolkien|LIB-0187|7|8
+The Enchanted Island of Yew|L. Frank Baum|LIB-0188|8|10
+The Return of the King|J.R.R. Tolkien|LIB-0189|2|2
+Harry Potter and the Prisoner of Azkaban|J. K. Rowling|LIB-0190|3|4
+The Royal Book of Oz|Ruth Plumly Thompson|LIB-0191|4|6
+Jurgen|James Branch Cabell|LIB-0192|5|5
+Harry Potter and the Order of the Phoenix|J. K. Rowling|LIB-0193|6|7
+Charlie and the Chocolate Factory|Roald Dahl|LIB-0194|7|9
+Harry Potter and the Goblet of Fire|J. K. Rowling|LIB-0195|8|8
+The Master and Margarita|Mikhail Bulgakov|LIB-0196|2|3
+Sylvie and Bruno|Lewis Carroll|LIB-0197|3|5
+The reluctant dragon|Kenneth Grahame|LIB-0198|4|4
+The Story of Doctor Dolittle|Hugh Lofting|LIB-0199|5|6
+The Well at the World's End|William Morris|LIB-0200|6|8
