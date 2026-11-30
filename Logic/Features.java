@@ -154,7 +154,7 @@ public class Features
             return null;
         }
 
-        List<LibraryMember> members = FileHandler.loadMembers();
+        List<LibraryMember> members = allMembers();
         for (int i = 0; i < members.size(); i++)
         {
             LibraryMember member = members.get(i);
@@ -285,6 +285,112 @@ public class Features
 
     //--------------------------------------STAFF FEATURES--------------------------------------
 
+    public static List<LibraryMember> allMembers()
+    {
+        return FileHandler.loadMembers();
+    }
+
+
+    public static boolean addMember(LibraryMember newMember)
+    {
+        if (newMember == null || !isSafeMemberField(newMember.getName())
+                || !isSafeMemberField(newMember.getMemberID())
+                || !isSafeMemberField(newMember.getPassword()))
+        {
+            return false;
+        }
+
+        List<LibraryMember> members = allMembers();
+        for (LibraryMember member : members)
+        {
+            if (member.getMemberID().equalsIgnoreCase(newMember.getMemberID().trim()))
+            {
+                return false;
+            }
+        }
+
+        members.add(newMember);
+        FileHandler.rewriteMembers(members);
+        return true;
+    }
+
+
+    public static boolean removeMember(String memberId)
+    {
+        if (memberId == null || memberId.trim().isEmpty())
+        {
+            return false;
+        }
+
+        String id = memberId.trim();
+        for (String[] record : FileHandler.loadBorrowRecords())
+        {
+            if (record.length >= 4 && record[0].equalsIgnoreCase(id)
+                    && record[3].equalsIgnoreCase("BORROWED"))
+            {
+                return false;
+            }
+        }
+
+        List<LibraryMember> members = allMembers();
+        boolean removed = members.removeIf(member -> member.getMemberID().equalsIgnoreCase(id));
+        if (removed)
+        {
+            FileHandler.rewriteMembers(members);
+        }
+        return removed;
+    }
+
+
+    public static boolean addPenalty(String memberId, double amount)
+    {
+        if (memberId == null || memberId.trim().isEmpty()
+                || !Double.isFinite(amount) || amount <= 0.0)
+        {
+            return false;
+        }
+
+        List<LibraryMember> members = allMembers();
+        for (LibraryMember member : members)
+        {
+            if (member.getMemberID().equalsIgnoreCase(memberId.trim()))
+            {
+                member.setPenaltyBalance(member.getPenaltyBalance() + amount);
+                FileHandler.rewriteMembers(members);
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public static boolean clearPenalty(String memberId)
+    {
+        if (memberId == null || memberId.trim().isEmpty())
+        {
+            return false;
+        }
+
+        List<LibraryMember> members = allMembers();
+        for (LibraryMember member : members)
+        {
+            if (member.getMemberID().equalsIgnoreCase(memberId.trim()))
+            {
+                member.setPenaltyBalance(0.0);
+                FileHandler.rewriteMembers(members);
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    private static boolean isSafeMemberField(String value)
+    {
+        return value != null && !value.trim().isEmpty()
+                && !value.contains("|") && !value.contains("\n") && !value.contains("\r");
+    }
+
     public static void addNewMember(Scanner scanner)
     {
         System.out.println("\nSelect Member Type:");
@@ -315,11 +421,14 @@ public class Features
             newMember = new LibraryMember(name, memberId, password, 0.0);
         }
 
-        List<LibraryMember> members = FileHandler.loadMembers();
-        members.add(newMember);
-        FileHandler.saveMember(members);
-
-        System.out.println("Member added successfully!");
+        if (addMember(newMember))
+        {
+            System.out.println("Member added successfully!");
+        }
+        else
+        {
+            System.out.println("Member details are invalid or the ID is already in use.");
+        }
     }
 
 
@@ -328,24 +437,20 @@ public class Features
         System.out.print("\nEnter the Member ID of the member to remove: ");
         String memberId = scanner.nextLine();
 
-        List<LibraryMember> members = FileHandler.loadMembers();
-        boolean found = members.removeIf(member -> member.getMemberID().equals(memberId));
-        
-        if (found)
+        if (removeMember(memberId))
         {
-            FileHandler.rewriteMembers(members);
             System.out.println("Member removed successfully!");
         }
         else
         {
-            System.out.println("Member with ID " + memberId + " not found.");
+            System.out.println("Member not found or cannot be removed while books are borrowed.");
         }
     }
 
 
     public static void viewAllMembers()
     {
-        List<LibraryMember> members = FileHandler.loadMembers();
+        List<LibraryMember> members = allMembers();
         List<String[]> borrowRecords = FileHandler.loadBorrowRecords();
         
         if (members.isEmpty())
@@ -416,7 +521,7 @@ public class Features
         {
             return results;
         }
-        for (LibraryMember member : FileHandler.loadMembers())
+        for (LibraryMember member : allMembers())
         {
             if (member.getMemberID().toLowerCase().contains(key) || member.getName().toLowerCase().contains(key))
             {
@@ -431,7 +536,7 @@ public class Features
     {
         System.out.print("\nEnter member ID or name to search: ");
         String keyword = scanner.nextLine();
-        List<LibraryMember> results = FileHandler.searchMembers(keyword);
+        List<LibraryMember> results = searchMembers(keyword);
         if (results.isEmpty())
         {
             System.out.println("\nNo members matched \"" + keyword.trim() + "\".");
@@ -504,25 +609,13 @@ public class Features
                 return;
             }
 
-            List<LibraryMember> members = FileHandler.loadMembers();
-            boolean found = false;
-            for (LibraryMember member : members)
+            if (addPenalty(memberId, penaltyAmount))
             {
-                if (member.getMemberID().equalsIgnoreCase(memberId))
-                {
-                    member.setPenaltyBalance(member.getPenaltyBalance() + penaltyAmount);
-                    found = true;
-                    break;
-                }
-            }
-            if (found)
-            {
-                FileHandler.rewriteMembers(members);
                 System.out.println("Successfully assigned penalty of P" + penaltyAmount + " to Member " + memberId);
             }
             else
             {
-                System.out.println("Member ID not found.");
+                System.out.println("Member ID not found or penalty amount is invalid.");
             }
         }
         else if (choice.equals("3"))
@@ -530,20 +623,8 @@ public class Features
             System.out.print("\nEnter Member ID: ");
             String memberId = scanner.nextLine().trim();
 
-            List<LibraryMember> members = FileHandler.loadMembers();
-            boolean found = false;
-            for (LibraryMember member : members)
+            if (clearPenalty(memberId))
             {
-                if (member.getMemberID().equalsIgnoreCase(memberId))
-                {
-                    member.setPenaltyBalance(0.0);
-                    found = true;
-                    break;
-                }
-            }
-            if (found)
-            {
-                FileHandler.rewriteMembers(members);
                 System.out.println("\nSuccessfully changed penalty status for Member " + memberId);
             }
             else

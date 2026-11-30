@@ -42,7 +42,7 @@
             <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
                <VBox.margin><Insets top="14.0" bottom="10.0" /></VBox.margin>
             </Separator>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="70.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
                <VBox.margin><Insets top="6.0" /></VBox.margin>
             </Button>
             <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Overview">
@@ -84,9 +84,6 @@
                      </font>
                   </Label>
                </children>
-               <VBox.margin>
-                  <Insets top="-5.0" />
-               </VBox.margin>
             </VBox>
             <HBox prefHeight="140.0" prefWidth="806.0" spacing="18.0">
                <children>
@@ -127,9 +124,6 @@
                         <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
                         <Pane id="BorrowsRemainingAccent" maxHeight="8.0" minHeight="8.0" prefHeight="8.0" prefWidth="246.0" />
                      </children>
-                     <HBox.margin>
-                        <Insets left="15.0" />
-                     </HBox.margin>
                   </VBox>
                   <VBox id="PenaltyBalanceCard" alignment="CENTER" layoutX="275.0" layoutY="10.0" prefHeight="140.0" prefWidth="246.0" spacing="6.0">
                      <effect>
@@ -149,9 +143,6 @@
                         <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
                         <Pane id="PenaltyBalanceAccent" maxHeight="8.0" minHeight="8.0" prefHeight="8.0" prefWidth="246.0" />
                      </children>
-                     <HBox.margin>
-                        <Insets left="15.0" />
-                     </HBox.margin>
                   </VBox>
                </children>
             </HBox>

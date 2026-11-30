@@ -15,6 +15,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.LibraryMember;
+import model.StaffMember;
 
 public class LogInController {
     
@@ -70,8 +71,20 @@ public class LogInController {
         }else if (Staffbutton.isSelected()){
             for (String[] staff : FileHandler.loadStaff()){
                 if (staff.length >= 3 && staff[1].equals(id) && staff[2].equals(password)){
-                    System.out.println("Login successful! Welcome, " + staff[0] + ".");
-                    return;
+                    
+                    try {
+                    Parent dashboard = FXMLLoader.load(getClass().getResource("Staff_Dashboard.fxml"));
+                    Stage stage = (Stage) IdLogin_Field.getScene().getWindow();
+                    stage.setScene(new Scene(dashboard));
+                    stage.sizeToScene();
+                    Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+                    stage.setX(bounds.getMinX() + (bounds.getWidth() - stage.getWidth()) / 2);
+                    stage.setY(bounds.getMinY() + (bounds.getHeight() - stage.getHeight()) / 2);
+                }
+                catch (IOException e) {
+                    e.printStackTrace();
+                }
+                return;
                 }
             }
         }

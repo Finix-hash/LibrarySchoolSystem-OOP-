@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -7,58 +8,48 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" style="-fx-background-color: #8fa8c7;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
+      <stylesheets><URL value="@login.css" /></stylesheets>
    <children>
-      <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" style="-fx-background-color: White; -fx-background-radius: 16;">
+      <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" styleClass="staff-sidebar">
          <padding>
             <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
          </padding>
          <children>
-            <Label prefHeight="26.0" prefWidth="86.0" text="SCHOOL " textFill="#2b2b2b">
-               <font>
-                  <Font name="Arial Black" size="17.0" />
-               </font>
+            <Label prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="SCHOOL ">
             </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" text="LIBRARY" textFill="#2b2b2b">
-               <font>
-                  <Font name="Arial Black" size="17.0" />
-               </font>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="LIBRARY">
             </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" text="Staff Portal" textFill="#1e4a8a">
-               <font>
-                  <Font name="Arial Black" size="14.0" />
-               </font>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" styleClass="staff-portal-label" text="Staff Portal">
             </Label>
             <VBox prefHeight="507.0" prefWidth="178.0">
                <children>
-                  <Separator prefWidth="200.0" style="-fx-background-color: #c5c9d1;" />
-                  <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Overview">
+                  <Separator prefWidth="200.0" />
+                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="178.0" styleClass="staff-nav-button" text="Overview">
                      <VBox.margin>
                         <Insets top="20.0" />
                      </VBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Members">
+                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button staff-nav-active" text="Members">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Books">
+                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button" text="Books">
                      <VBox.margin>
                         <Insets top="7.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Circulation">
+                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button" text="Circulation">
                      <VBox.margin>
                         <Insets top="7.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="178.0" style="-fx-background-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Log Out">
+                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" onAction="#handleStaffLogout" prefHeight="46.0" prefWidth="178.0" styleClass="staff-logout-button" text="Log Out">
                      <VBox.margin>
                         <Insets top="217.0" />
                      </VBox.margin>
@@ -69,78 +60,45 @@
                </VBox.margin>
             </VBox>
          </children>
-         <effect>
-            <DropShadow />
-         </effect>
       </VBox>
-      <VBox layoutX="248.0" layoutY="17.0" prefHeight="103.0" prefWidth="1101.0" spacing="18.0">
+      <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="98.0" prefWidth="1030.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;">
+            <VBox prefHeight="98.0" prefWidth="806.0" spacing="2.0" styleClass="staff-card staff-header-card">
                <padding>
                   <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
                </padding>
-               <effect>
-                  <DropShadow offsetY="2.0" />
-               </effect>
                <children>
-                  <Label prefHeight="44.0" prefWidth="323.0" text="Members">
-                     <font>
-                        <Font name="Arial Black" size="30.0" />
-                     </font>
+                  <Label prefHeight="44.0" prefWidth="323.0" styleClass="staff-page-title" text="Members">
                   </Label>
-                  <Label text="Register, search and manage students and faculty" textFill="#1e4a8a">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
+                  <Label styleClass="staff-page-subtitle" text="Register, search and manage students and faculty">
                   </Label>
                </children>
-               <VBox.margin>
-                  <Insets right="17.0" />
-               </VBox.margin>
             </VBox>
          </children>
       </VBox>
-      <Pane layoutX="248.0" layoutY="143.0" prefHeight="496.0" prefWidth="1085.0" style="-fx-background-color: white; -fx-background-radius: 10;">
-         <effect>
-            <DropShadow />
-         </effect>
+      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" styleClass="staff-card staff-content-card">
          <children>
-            <TableView layoutX="19.0" layoutY="90.0" prefHeight="387.0" prefWidth="1048.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-fixed-cell-size: #E2E8F0; -fx-background-radius: 10; -fx-border-radius: 10;">
+            <TableView fx:id="MemberTable" layoutX="18.0" layoutY="86.0" prefHeight="398.0" prefWidth="770.0" styleClass="staff-table">
                <columns>
-                  <TableColumn prefWidth="198.39999389648438" style="-fx-background-color: dbe7fb;" text="Member ID" />
-                  <TableColumn minWidth="0.0" prefWidth="400.00006103515625" style="-fx-background-color: dbe7fb;" text="Name" />
-                  <TableColumn minWidth="0.0" prefWidth="160.0" style="-fx-background-color: dbe7fb;" text="Type" />
-                  <TableColumn minWidth="0.0" prefWidth="140.79998779296875" style="-fx-background-color: dbe7fb;" text="Borrowed" />
-                  <TableColumn minWidth="0.0" prefWidth="160.0" style="-fx-background-color: dbe7fb;" text="Penalty" />
+                  <TableColumn fx:id="MemberIdColumn" prefWidth="130.0" text="Member ID" />
+                  <TableColumn fx:id="MemberNameColumn" minWidth="0.0" prefWidth="235.0" text="Name" />
+                  <TableColumn fx:id="Member_TypeColumn" minWidth="0.0" prefWidth="115.0" text="Type" />
+                  <TableColumn fx:id="BorrowedColumn" minWidth="0.0" prefWidth="130.0" text="Borrowed" />
+                  <TableColumn fx:id="PenaltyColumn" minWidth="0.0" prefWidth="160.0" text="Penalty" />
                </columns>
             </TableView>
-            <TextField layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="378.0" promptText="Search by name or member ID" style="-fx-background-color: whtie; -fx-border-color: #CBD5E1; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: text;">
-               <font>
-                  <Font size="14.0" />
-               </font>
+            <TextField fx:id="MemberSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="238.0" promptText="Search by name or member ID">
                <padding>
                   <Insets left="14.0" right="14.0" />
                </padding>
             </TextField>
-            <Button layoutX="779.0" layoutY="29.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="137.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 12; -fx-border-radius: 12; -fx-font-weight: bold; -fx-cursor: hand;" text="+ Add member" textFill="WHITE">
-               <font>
-                  <Font size="13.0" />
-               </font>
+            <Button layoutX="270.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddMember" prefHeight="40.0" prefWidth="115.0" styleClass="staff-primary-button" text="+ Add member">
             </Button>
-            <Button layoutX="930.0" layoutY="29.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="137.0" style="-fx-background-color: #ec2626; -fx-background-radius: 12; -fx-border-radius: 12; -fx-font-weight: bold; -fx-cursor: hand;" text="- Remove member" textFill="WHITE">
-               <font>
-                  <Font size="13.0" />
-               </font>
+            <Button fx:id="Remove_Member" layoutX="630.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveMember" prefHeight="40.0" prefWidth="140.0" styleClass="staff-danger-button" text="- Remove member">
             </Button>
-            <Button layoutX="617.0" layoutY="29.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="137.0" style="-fx-background-color: white; -fx-border-color: #adb2b9; -fx-background-radius: 12; -fx-border-radius: 12; -fx-font-weight: bold; -fx-cursor: hand;" text="Clear penalty" textFill="#64748b">
-               <font>
-                  <Font size="13.0" />
-               </font>
+            <Button fx:id="Clear_Penalty" layoutX="510.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleClearPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Clear penalty">
             </Button>
-            <Button layoutX="468.0" layoutY="29.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="137.0" style="-fx-background-color: white; -fx-border-color: #adb2b9; -fx-background-radius: 12; -fx-border-radius: 12; -fx-font-weight: bold; -fx-cursor: hand;" text="Add penalty" textFill="#64748b">
-               <font>
-                  <Font size="13.0" />
-               </font>
+            <Button fx:id="Add_Penalty" layoutX="390.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Add penalty">
             </Button>
          </children>
       </Pane>

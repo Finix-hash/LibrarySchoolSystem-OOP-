@@ -1,6 +1,5 @@
-STUDENT|Jhon David G. Adlawon|202601|Lyka|0.0
+STUDENT|Jhon David G. Adlawon|202601|Lyka|100.0
 STUDENT|Kimberly Mae D. Pelinia|202602|Jungkook|0.0
 STUDENT|Mariechie P. Tagayon|202603|Jay|0.0
 FACULTY|Jerome Austria|202604|OOP|0.0
 STUDENT|Lyka Abbariao|202605|Aved|0.0
-STUDENT|aved|012|123|0.0

@@ -33,7 +33,7 @@
             <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
                <VBox.margin><Insets top="14.0" bottom="10.0" /></VBox.margin>
             </Separator>
-            <Button onAction="#handleMenuNavigation" prefHeight="70.0" prefWidth="178.0" text="Profile" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;">
+            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="Profile" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;">
                <VBox.margin><Insets top="6.0" /></VBox.margin>
             </Button>
             <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="Overview" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;">
