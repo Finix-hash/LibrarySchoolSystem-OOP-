@@ -8,7 +8,7 @@
     <artifactId>library-school-system-oop</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>Library School System (OOP)</name>
+    <name>Library School System (OOP) UIv2</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
