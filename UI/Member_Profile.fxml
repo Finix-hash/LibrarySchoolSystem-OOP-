@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <AnchorPane id="AnchorPane" layoutY="-1.0" prefHeight="656.0" prefWidth="1065.0" style="-fx-background-color: #8fa8c7;">
+         <children>
+            <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" style="-fx-background-color: White; -fx-background-radius: 16;">
+               <padding>
+                  <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
+               </padding>
+               <children>
+                  <Label prefHeight="26.0" prefWidth="86.0" text="SCHOOL " textFill="#2b2b2b">
+                     <font>
+                        <Font name="Arial Black" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" text="LIBRARY" textFill="#2b2b2b">
+                     <font>
+                        <Font name="Arial Black" size="17.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" text="Member Portal" textFill="#1e4a8a">
+                     <font>
+                        <Font name="Arial Black" size="14.0" />
+                     </font>
+                  </Label>
+                  <VBox prefHeight="542.0" prefWidth="178.0">
+                     <children>
+                        <Separator prefWidth="200.0" style="-fx-background-color: #c5c9d1;" />
+                        <Button mnemonicParsing="false" prefHeight="70.0" prefWidth="178.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
+                           <VBox.margin>
+                              <Insets top="20.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Overview">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Browse books">
+                           <VBox.margin>
+                              <Insets top="7.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="My activity">
+                           <VBox.margin>
+                              <Insets top="7.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="179.0" style="-fx-background-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Log Out">
+                           <VBox.margin>
+                              <Insets top="200.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+               <effect>
+                  <DropShadow />
+               </effect>
+            </VBox>
+            <VBox layoutX="245.0" layoutY="19.0" prefHeight="89.0" prefWidth="806.0" spacing="18.0">
+               <children>
+                  <VBox prefHeight="103.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 16;">
+                     <padding>
+                        <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+                     </padding>
+                     <effect>
+                        <DropShadow offsetY="2.0" />
+                     </effect>
+                     <children>
+                        <Label prefHeight="44.0" prefWidth="323.0" text="Profile">
+                           <font>
+                              <Font name="Arial Black" size="30.0" />
+                           </font>
+                        </Label>
+                        <Label text="Your account details and security." textFill="#1e4a8a">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+            <VBox layoutX="245.0" layoutY="140.0" prefHeight="503.0" prefWidth="478.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-radius: 16;">
+               <effect>
+                  <DropShadow />
+               </effect>
+               <children>
+                  <Label prefHeight="44.0" prefWidth="224.0" text="ACCOUNT DETAILS">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" top="7.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="17.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <Circle fill="#f0f7ff" radius="37.0" stroke="#dbeafe" strokeType="INSIDE">
+                     <VBox.margin>
+                        <Insets left="20.0" top="10.0" />
+                     </VBox.margin>
+                  </Circle>
+                  <Label text="Member Name" textFill="#1e293b">
+                     <VBox.margin>
+                        <Insets left="120.0" top="-59.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="130.0" layoutY="86.0" text="Member Type" textFill="#64748b">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="120.0" top="-2.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="17.0" top="28.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <GridPane hgap="24.0" vgap="24.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints maxHeight="52.000006103515624" minHeight="10.0" prefHeight="52.000006103515624" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="70.39999999999999" minHeight="8.799993896484366" prefHeight="70.39999999999999" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="33.599951171875006" minHeight="0.0" prefHeight="0.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="25.600012207031256" minHeight="0.0" prefHeight="0.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <VBox prefHeight="62.0" prefWidth="239.0">
+                           <children>
+                              <Label text="MEMBER ID" textFill="#64748b">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label text="2026" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                           <GridPane.margin>
+                              <Insets />
+                           </GridPane.margin>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1">
+                           <children>
+                              <Label text="MEMBER TYPE" textFill="#64748b">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Label" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="REMAINING BORROWS" textFill="#64748b">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label text="3" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="82.0" prefWidth="218.0" GridPane.rowIndex="2">
+                           <children>
+                              <Label text="PENALTY BALANCE" textFill="#64748b">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label text="₱00.00" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="BORROWING LIMIT" textFill="#64748b">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label text="0 / 3 borrowed" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="15.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" top="12.0" />
+                     </VBox.margin>
+                  </GridPane>
+               </children>
+            </VBox>
+            <VBox layoutX="744.0" layoutY="140.0" prefHeight="503.0" prefWidth="307.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-radius: 16;">
+               <effect>
+                  <DropShadow />
+               </effect>
+               <children>
+                  <Label prefHeight="44.0" prefWidth="246.0" text="CHANGE PASSWORD">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" top="7.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="17.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <Label text="Change your password" textFill="#1e293b">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" top="7.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label prefHeight="38.0" prefWidth="251.0" text="Choose a new password you have&#10;not used before." textFill="#64748b" textOverrun="CLIP" wrapText="true">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="17.0" top="15.0" />
+                     </VBox.margin>
+                  </Separator>
+                  <VBox prefHeight="312.0" prefWidth="307.0">
+                     <children>
+                        <Label text="Current Password" textFill="#334155">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="20.0" top="7.0" />
+                           </VBox.margin>
+                        </Label>
+                        <PasswordField prefHeight="35.0" prefWidth="270.0" promptText="Enter your current password" style="-fx-background-image: #F8FAFC; -fx-border-color: #CBD5E1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13; -fx-cursor: text;">
+                           <VBox.margin>
+                              <Insets left="20.0" right="17.0" top="3.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="12.0" right="12.0" />
+                           </padding>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </PasswordField>
+                        <Label text="New Password" textFill="#334155">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="20.0" top="20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <PasswordField prefHeight="35.0" prefWidth="270.0" promptText="Enter your new password" style="-fx-background-image: #F8FAFC; -fx-border-color: #CBD5E1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13; -fx-cursor: text;">
+                           <padding>
+                              <Insets left="12.0" right="12.0" />
+                           </padding>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="20.0" right="17.0" top="3.0" />
+                           </VBox.margin>
+                        </PasswordField>
+                        <Label layoutX="30.0" layoutY="92.0" text="Confirm New Password" textFill="#334155">
+                           <font>
+                              <Font name="System Bold" size="15.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="20.0" top="20.0" />
+                           </VBox.margin>
+                        </Label>
+                        <PasswordField layoutX="30.0" layoutY="117.0" prefHeight="35.0" prefWidth="270.0" promptText="Confirm your new password" style="-fx-background-image: #F8FAFC; -fx-border-color: #CBD5E1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13; -fx-cursor: text;">
+                           <padding>
+                              <Insets left="12.0" right="12.0" />
+                           </padding>
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="20.0" right="17.0" top="3.0" />
+                           </VBox.margin>
+                        </PasswordField>
+                        <Button mnemonicParsing="false" prefHeight="46.0" prefWidth="271.0" style="-fx-background-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Update Password">
+                           <VBox.margin>
+                              <Insets left="20.0" right="17.0" top="30.0" />
+                           </VBox.margin>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>
