@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
@@ -13,9 +14,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" style="-fx-background-color: #8fa8c7;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" style="-fx-background-color: #8fa8c7;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.MemberMenu_Controller">
+   <stylesheets>
+      <URL value="@login.css" />
+   </stylesheets>
    <children>
-      <VBox layoutX="14.0" layoutY="17.0" prefHeight="645.0" prefWidth="210.0" style="-fx-background-color: White; -fx-background-radius: 16;">
+      <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" style="-fx-background-color: White; -fx-background-radius: 16;">
          <padding>
             <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
          </padding>
@@ -35,47 +39,33 @@
                   <Font name="Arial Black" size="14.0" />
                </font>
             </Label>
-            <VBox prefHeight="507.0" prefWidth="178.0">
-               <children>
-                  <Separator prefWidth="200.0" style="-fx-background-color: #c5c9d1;" />
-                  <Button mnemonicParsing="false" prefHeight="70.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
-                     <VBox.margin>
-                        <Insets top="20.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Overview">
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Browse books">
-                     <VBox.margin>
-                        <Insets top="7.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="My activity">
-                     <VBox.margin>
-                        <Insets top="7.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="178.0" style="-fx-background-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Log Out">
-                     <VBox.margin>
-                        <Insets top="217.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </VBox>
+            <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
+               <VBox.margin><Insets top="14.0" bottom="10.0" /></VBox.margin>
+            </Separator>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="70.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
+               <VBox.margin><Insets top="6.0" /></VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Overview">
+               <VBox.margin><Insets top="8.0" /></VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Browse books">
+               <VBox.margin><Insets top="8.0" /></VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="My activity">
+               <VBox.margin><Insets top="8.0" /></VBox.margin>
+            </Button>
+            <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleLogout" prefHeight="46.0" prefWidth="178.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Log Out">
+               <VBox.margin><Insets top="18.0" /></VBox.margin>
+            </Button>
          </children>
          <effect>
-            <DropShadow />
+            <DropShadow offsetY="2.0" />
          </effect>
       </VBox>
-      <VBox layoutX="246.0" layoutY="23.0" prefHeight="656.0" prefWidth="1065.0" spacing="18.0">
+      <VBox layoutX="245.0" layoutY="19.0" prefHeight="633.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="103.0" prefWidth="1050.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;">
+            <VBox prefHeight="103.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;">
                <padding>
                   <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
                </padding>
@@ -83,75 +73,81 @@
                   <DropShadow offsetY="2.0" />
                </effect>
                <children>
-                  <Label prefHeight="44.0" prefWidth="323.0" text="Welcome, Member">
+                  <Label fx:id="Welcome_Name" prefHeight="52.0" prefWidth="760.0" text="Welcome, Member">
                      <font>
-                        <Font name="Arial Black" size="30.0" />
+                        <Font name="Arial Black" size="36.0" />
                      </font>
                   </Label>
                   <Label text="Here is a quick look at your library account" textFill="#1e4a8a">
                      <font>
-                        <Font name="System Bold" size="14.0" />
+                        <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
                </children>
                <VBox.margin>
-                  <Insets right="15.0" top="-5.0" />
+                  <Insets top="-5.0" />
                </VBox.margin>
             </VBox>
-            <HBox prefHeight="100.0" prefWidth="873.0" spacing="18.0">
+            <HBox prefHeight="140.0" prefWidth="806.0" spacing="18.0">
                <children>
-                  <VBox alignment="CENTER" maxHeight="-Infinity" prefHeight="500.0" prefWidth="326.0" spacing="6.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #1d4ed8; -fx-border-width: 0 0 4 0; -fx-border-radius: 16;">
+                  <VBox id="BooksBorrowedCard" alignment="CENTER" prefHeight="140.0" prefWidth="246.0" spacing="6.0">
                      <effect>
                         <DropShadow offsetY="2.0" />
                      </effect>
                      <children>
-                        <Label text="0">
+                        <Label fx:id="Overview_BooksBorrowed" text="0">
                            <font>
-                              <Font name="System Bold" size="34.0" />
+                              <Font name="System Bold" size="36.0" />
                            </font>
                         </Label>
                         <Label text="BOOKS BORROWED" textFill="#475569">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
+                        <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+                        <Pane id="BooksBorrowedAccent" maxHeight="8.0" minHeight="8.0" prefHeight="8.0" prefWidth="246.0" />
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="326.0" spacing="6.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #1d4ed8; -fx-border-width: 0 0 4 0; -fx-border-radius: 16;">
+                  <VBox id="BorrowsRemainingCard" alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="140.0" prefWidth="246.0" spacing="6.0">
                      <effect>
                         <DropShadow offsetY="2.0" />
                      </effect>
                      <children>
-                        <Label text="0">
+                        <Label fx:id="Overview_BorrowsRemaining" text="0">
                            <font>
-                              <Font name="System Bold" size="34.0" />
+                              <Font name="System Bold" size="36.0" />
                            </font>
                         </Label>
                         <Label text="BORROWS REMAINING" textFill="#475569">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
+                        <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+                        <Pane id="BorrowsRemainingAccent" maxHeight="8.0" minHeight="8.0" prefHeight="8.0" prefWidth="246.0" />
                      </children>
                      <HBox.margin>
                         <Insets left="15.0" />
                      </HBox.margin>
                   </VBox>
-                  <VBox alignment="CENTER" layoutX="275.0" layoutY="10.0" prefHeight="100.0" prefWidth="326.0" spacing="6.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #1d4ed8; -fx-border-width: 0 0 4 0; -fx-border-radius: 16;">
+                  <VBox id="PenaltyBalanceCard" alignment="CENTER" layoutX="275.0" layoutY="10.0" prefHeight="140.0" prefWidth="246.0" spacing="6.0">
                      <effect>
                         <DropShadow offsetY="2.0" />
                      </effect>
                      <children>
-                        <Label text="0">
+                        <Label fx:id="Penalty_Balance" text="0">
                            <font>
-                              <Font name="System Bold" size="34.0" />
+                              <Font name="System Bold" size="36.0" />
                            </font>
                         </Label>
                         <Label text="PENALTY BALANCE" textFill="#475569">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="System Bold" size="14.0" />
                            </font>
                         </Label>
+                        <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+                        <Pane id="PenaltyBalanceAccent" maxHeight="8.0" minHeight="8.0" prefHeight="8.0" prefWidth="246.0" />
                      </children>
                      <HBox.margin>
                         <Insets left="15.0" />
@@ -159,16 +155,17 @@
                   </VBox>
                </children>
             </HBox>
-            <Pane prefHeight="399.0" prefWidth="1050.0" style="-fx-background-color: white; -fx-background-radius: 10;">
+            <Pane prefHeight="320.0" prefWidth="806.0" style="-fx-background-color: white; -fx-background-radius: 16;">
                <effect>
-                  <DropShadow />
+                  <DropShadow offsetY="2.0" />
                </effect>
                <children>
-                  <TableView layoutX="14.0" layoutY="64.0" prefHeight="318.0" prefWidth="1022.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-fixed-cell-size: #E2E8F0; -fx-background-radius: 10; -fx-border-radius: 10;">
+                  <TableView fx:id="CurrentlyBorrowedTable" id="CurrentlyBorrowedTable" layoutX="14.0" layoutY="64.0" prefHeight="245.0" prefWidth="778.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10;">
+                     <placeholder><Label text="No books are currently borrowed." textFill="#64748b" /></placeholder>
                      <columns>
-                        <TableColumn prefWidth="589.5999450683594" style="-fx-background-color: dbe7fb;" text="Title" />
-                        <TableColumn minWidth="0.0" prefWidth="171.99993896484375" style="-fx-background-color: dbe7fb;" text="ISBN" />
-                        <TableColumn minWidth="0.0" prefWidth="262.40008544921875" style="-fx-background-color: dbe7fb;" text="Status" />
+                        <TableColumn fx:id="BorrowedTitleColumn" prefWidth="405.0" text="Title" />
+                        <TableColumn fx:id="BorrowedISBNColumn" minWidth="0.0" prefWidth="172.0" text="ISBN" />
+                        <TableColumn fx:id="BorrowedStatusColumn" minWidth="0.0" prefWidth="201.0" text="Status" />
                      </columns>
                   </TableView>
                   <Label layoutX="14.0" layoutY="7.0" prefHeight="44.0" prefWidth="434.0" text="Currently borrowed">
@@ -176,15 +173,12 @@
                         <Font name="System Bold" size="22.0" />
                      </font>
                   </Label>
-                  <Separator layoutX="14.0" layoutY="44.0" prefHeight="14.0" prefWidth="1022.0">
+                  <Separator layoutX="14.0" layoutY="44.0" prefHeight="14.0" prefWidth="778.0">
                      <padding>
                         <Insets left="2.0" />
                      </padding>
                   </Separator>
                </children>
-               <VBox.margin>
-                  <Insets right="15.0" />
-               </VBox.margin>
             </Pane>
          </children>
       </VBox>

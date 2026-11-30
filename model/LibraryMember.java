@@ -14,7 +14,7 @@ public class LibraryMember
         this.password = password;
         this.penaltyBalance = penaltyBalance;
     }
-
+    
     public String getName()
     {
         return name;

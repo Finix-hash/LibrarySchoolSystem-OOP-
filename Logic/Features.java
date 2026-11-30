@@ -39,38 +39,165 @@ public class Features
     }
 
 
-    public static void viewProfile(LibraryMember member)
+    public static List<Book> findBooks(String keyword, boolean availableOnly)
     {
-        String memberType = "Member";
-        int maxLimit = 3;
+        List<Book> matches = new ArrayList<>();
+        String query = keyword == null ? "" : keyword.trim().toLowerCase();
 
-        if (member instanceof StudentMember)
+        for (Book book : FileHandler.loadBooks())
         {
-            memberType = "Student";
-            maxLimit = 3;
-        }
-        else if (member instanceof FacultyMember)
-        {
-            memberType = "Faculty";
-            maxLimit = 10;
-        }
-
-        int currentBorrowedCount = 0;
-        for (String[] rec : FileHandler.loadBorrowRecords())
-        {
-            if (rec.length >= 4 && rec[0].equalsIgnoreCase(member.getMemberID()) && rec[3].equalsIgnoreCase("BORROWED"))
+            if (availableOnly && book.getAvailableCopies() <= 0)
             {
-                currentBorrowedCount++;
+                continue;
+            }
+
+            boolean matchesQuery = query.isEmpty()
+                    || book.getTitle().toLowerCase().contains(query)
+                    || book.getAuthor().toLowerCase().contains(query)
+                    || book.getIsbn().toLowerCase().contains(query);
+
+            if (matchesQuery)
+            {
+                matches.add(book);
             }
         }
+        return matches;
+    }
 
-        int remainingBorrows = Math.max(0, maxLimit - currentBorrowedCount);
+
+    public static String memberType(LibraryMember member)
+    {
+        if (member instanceof StudentMember)
+        {
+            return "Student";
+        }
+        if (member instanceof FacultyMember)
+        {
+            return "Faculty";
+        }
+        return "Member";
+    }
+
+
+    public static int borrowLimit(LibraryMember member)
+    {
+        if (member instanceof StudentMember)
+        {
+            return ((StudentMember) member).getMaxBorrowLimit();
+        }
+        if (member instanceof FacultyMember)
+        {
+            return ((FacultyMember) member).getBorrowLimit();
+        }
+        return 3;
+    }
+
+
+    public static List<String[]> currentBorrowRecords(LibraryMember member)
+    {
+        List<String[]> currentRecords = new ArrayList<>();
+        if (member == null)
+        {
+            return currentRecords;
+        }
+
+        for (String[] record : FileHandler.loadBorrowRecords())
+        {
+            if (record.length >= 4
+                    && record[0].equalsIgnoreCase(member.getMemberID())
+                    && record[3].equalsIgnoreCase("BORROWED"))
+            {
+                currentRecords.add(record);
+            }
+        }
+        return currentRecords;
+    }
+
+
+    public static List<String[]> returnedBorrowRecords(LibraryMember member)
+    {
+        List<String[]> history = new ArrayList<>();
+        if (member == null)
+        {
+            return history;
+        }
+
+        for (String[] record : FileHandler.loadBorrowRecords())
+        {
+            if (record.length >= 4
+                    && record[0].equalsIgnoreCase(member.getMemberID())
+                    && record[3].equalsIgnoreCase("RETURNED"))
+            {
+                history.add(record);
+            }
+        }
+        return history;
+    }
+
+
+    public static int currentBorrowCount(LibraryMember member)
+    {
+        return currentBorrowRecords(member).size();
+    }
+
+
+    public static int remainingBorrows(LibraryMember member)
+    {
+        return Math.max(0, borrowLimit(member) - currentBorrowCount(member));
+    }
+
+
+    public static LibraryMember updatePassword(LibraryMember currentMember, String newPassword)
+    {
+        if (currentMember == null || newPassword == null || newPassword.trim().isEmpty())
+        {
+            return null;
+        }
+
+        List<LibraryMember> members = FileHandler.loadMembers();
+        for (int i = 0; i < members.size(); i++)
+        {
+            LibraryMember member = members.get(i);
+            if (member.getMemberID().equalsIgnoreCase(currentMember.getMemberID()))
+            {
+                LibraryMember updatedMember;
+                if (member instanceof StudentMember)
+                {
+                    updatedMember = new StudentMember(member.getName(), member.getMemberID(),
+                            newPassword, member.getPenaltyBalance());
+                }
+                else if (member instanceof FacultyMember)
+                {
+                    updatedMember = new FacultyMember(member.getName(), member.getMemberID(),
+                            newPassword, member.getPenaltyBalance());
+                }
+                else
+                {
+                    updatedMember = new LibraryMember(member.getName(), member.getMemberID(),
+                            newPassword, member.getPenaltyBalance());
+                }
+
+                members.set(i, updatedMember);
+                FileHandler.rewriteMembers(members);
+                return updatedMember;
+            }
+        }
+        return null;
+    }
+
+
+    public static void viewProfile(LibraryMember member)
+    {
+        String type = memberType(member);
+        int maxLimit = borrowLimit(member);
+        int currentBorrowedCount = currentBorrowCount(member);
+        int remaining = remainingBorrows(member);
 
         System.out.println("\n----- MEMBER PROFILE -----");
         System.out.println("Name: " + member.getName());
         System.out.println("Member ID: " + member.getMemberID());
-        System.out.println("Member Type: " + memberType);
-        System.out.printf("Borrowing Limit: %d/%d borrowed (%d available borrows remaining)%n", currentBorrowedCount, maxLimit, remainingBorrows);
+        System.out.println("Member Type: " + type);
+        System.out.printf("Borrowing Limit: %d/%d borrowed (%d available borrows remaining)%n", currentBorrowedCount, maxLimit, remaining);
         System.out.println("Penalty Balance: P" + member.getPenaltyBalance());
     }
 
@@ -146,37 +273,12 @@ public class Features
                 return member;
             }
 
-            List<LibraryMember> members = FileHandler.loadMembers();
-            List<LibraryMember> updatedMembers = new ArrayList<>();
-            LibraryMember updatedCurrentMember = member;
-
-            for (LibraryMember m : members)
-            {
-                if (m.getMemberID().equals(member.getMemberID()))
-                {
-                    LibraryMember newM;
-                    if (m instanceof StudentMember)
-                    {
-                        newM = new StudentMember(m.getName(), m.getMemberID(), newPassword, m.getPenaltyBalance());
-                    }
-                    else if (m instanceof FacultyMember)
-                    {
-                        newM = new FacultyMember(m.getName(), m.getMemberID(), newPassword, m.getPenaltyBalance());
-                    }
-                    else
-                    {
-                        newM = new LibraryMember(m.getName(), m.getMemberID(), newPassword, m.getPenaltyBalance());
-                    }
-                    updatedMembers.add(newM);
-                    updatedCurrentMember = newM;
-                }
-                else
-                {
-                    updatedMembers.add(m);
-                }
-            }
-            
-        FileHandler.rewriteMembers(updatedMembers);
+        LibraryMember updatedCurrentMember = updatePassword(member, newPassword);
+        if (updatedCurrentMember == null)
+        {
+            System.out.println("Member account not found. Password change failed.");
+            return member;
+        }
         System.out.println("Password updated successfully!");
         return updatedCurrentMember;
     }

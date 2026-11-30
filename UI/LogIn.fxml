@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import com.gluonhq.charm.glisten.control.ToggleButtonGroup?>
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
@@ -15,7 +15,10 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.LogInController">
+   <stylesheets>
+      <URL value="@login.css" />
+   </stylesheets>
    <children>
       <TitledPane animated="false" prefHeight="27.0" prefWidth="600.0" text="Library School System- Log In" />
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="75.0" />
@@ -44,7 +47,7 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Text>
-                  <TextField layoutX="50.0" layoutY="191.0" prefHeight="30.0" prefWidth="316.0" promptText="Enter your ID number" style="-fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-background-color: #F8FAFC; -fx-cursor: text;">
+                  <TextField fx:id="IdLogin_Field" layoutX="50.0" layoutY="191.0" prefHeight="30.0" prefWidth="316.0" promptText="Enter your ID number" style="-fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-background-color: #F8FAFC; -fx-cursor: text;">
                      <font>
                         <Font size="13.0" />
                      </font>
@@ -54,26 +57,25 @@
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Text>
-                  <PasswordField layoutX="50.0" layoutY="251.0" prefHeight="30.0" prefWidth="316.0" promptText="Enter your password" style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-cursor: text;">
+                  <PasswordField fx:id="Password_Field" layoutX="50.0" layoutY="251.0" prefHeight="30.0" prefWidth="316.0" promptText="Enter your password" style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 12 0 12; -fx-cursor: text;">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </PasswordField>
-                  <Button alignment="CENTER" layoutX="48.0" layoutY="294.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="316.0" style="-fx-background-color: #1D4ED8; -fx-background-radius: 6; -fx-cursor: hand;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+                  <Button fx:id="Login" alignment="CENTER" layoutX="48.0" layoutY="294.0" mnemonicParsing="false" onAction="#handlelogin" prefHeight="36.0" prefWidth="316.0" style="-fx-background-color: #1D4ED8; -fx-background-radius: 6; -fx-cursor: hand;" text="Log In" textAlignment="CENTER" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="14.0" />
                      </font></Button>
                   <HBox layoutX="50.0" layoutY="122.0" prefHeight="30.0" prefWidth="316.0" spacing="33.0">
                      <children>
-                        <ToggleButton mnemonicParsing="false" prefHeight="30.0" prefWidth="145.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-cursor: hand;" text="Member" textFill="#334155">
+                        <ToggleButton fx:id="Memberbutton" mnemonicParsing="false" prefHeight="30.0" prefWidth="145.0" text="Member">
                            <toggleGroup>
                               <ToggleGroup fx:id="accountTypeGroup" />
                            </toggleGroup>
                         </ToggleButton>
-                        <ToggleButton mnemonicParsing="false" prefHeight="30.0" prefWidth="145.0" style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-cursor: hand;" text="Staff" textFill="#334155" toggleGroup="$accountTypeGroup" />
+                        <ToggleButton fx:id="Staffbutton" mnemonicParsing="false" prefHeight="30.0" prefWidth="145.0" text="Staff" toggleGroup="$accountTypeGroup" />
                      </children>
                   </HBox>
-                  <ToggleButtonGroup layoutX="-26.0" layoutY="51.0" selectionType="SINGLE" />
                </children>
             </Pane>
          </children>
