@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import java.net.URL?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController" styleClass="staff-page">
+<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
       <stylesheets><URL value="@login.css" /></stylesheets>
    <children>
       <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" styleClass="staff-sidebar">
@@ -20,36 +20,36 @@
             <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
          </padding>
          <children>
-            <Label prefHeight="26.0" prefWidth="86.0" text="SCHOOL " styleClass="staff-brand-label">
+            <Label prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="SCHOOL ">
             </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" text="LIBRARY" styleClass="staff-brand-label">
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="LIBRARY">
             </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" text="Staff Portal" styleClass="staff-portal-label">
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" styleClass="staff-portal-label" text="Staff Portal">
             </Label>
             <VBox prefHeight="507.0" prefWidth="178.0">
                <children>
                   <Separator prefWidth="200.0" />
-                  <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="178.0" text="Overview" onAction="#handleStaffMenuNavigation" styleClass="staff-nav-button staff-nav-active">
+                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-border-color: #1d4ed8; -fx-background-color: #dbe7fb; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" styleClass="staff-nav-button staff-nav-active" text="Overview">
                      <VBox.margin>
                         <Insets top="20.0" />
                      </VBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" text="Members" onAction="#handleStaffMenuNavigation" styleClass="staff-nav-button">
+                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc;" styleClass="staff-nav-button" text="Members">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" text="Books" onAction="#handleStaffMenuNavigation" styleClass="staff-nav-button">
+                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc;" styleClass="staff-nav-button" text="Books">
                      <VBox.margin>
                         <Insets top="7.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="179.0" text="Circulation" onAction="#handleStaffMenuNavigation" styleClass="staff-nav-button">
+                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #f8fafc;" styleClass="staff-nav-button" text="Circulation">
                      <VBox.margin>
                         <Insets top="7.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="178.0" text="Log Out" onAction="#handleStaffLogout" styleClass="staff-logout-button">
+                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" onAction="#handleStaffLogout" prefHeight="46.0" prefWidth="178.0" styleClass="staff-logout-button" text="Log Out">
                      <VBox.margin>
                         <Insets top="217.0" />
                      </VBox.margin>
@@ -63,46 +63,46 @@
       </VBox>
       <VBox layoutX="245.0" layoutY="17.0" prefHeight="622.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="103.0" prefWidth="806.0" spacing="2.0" styleClass="staff-card staff-header-card">
+            <VBox prefHeight="31.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-header-card">
                <padding>
                   <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
                </padding>
                <children>
-                  <Label prefHeight="44.0" prefWidth="323.0" text="Welcome, Staff" styleClass="staff-page-title">
+                  <Label prefHeight="44.0" prefWidth="323.0" styleClass="staff-page-title" text="Welcome, Staff">
                   </Label>
-                  <Label text="Here is a quick overview of the library system." styleClass="staff-page-subtitle">
+                  <Label styleClass="staff-page-subtitle" text="Here is a quick overview of the library system.">
                   </Label>
                </children>
             </VBox>
             <HBox prefHeight="126.0" prefWidth="806.0" spacing="18.0">
                <children>
-                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="246.0" spacing="6.0" styleClass="staff-stat-card">
+                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="257.0" spacing="6.0" styleClass="staff-stat-card">
                      <children>
-                        <Label fx:id="RegisteredMember" text="0" styleClass="staff-stat-value">
+                        <Label fx:id="RegisteredMember" styleClass="staff-stat-value" text="0">
                         </Label>
-                        <Label text="REGISTERED MEMBERS" styleClass="staff-stat-caption">
+                        <Label styleClass="staff-stat-caption" text="REGISTERED MEMBERS">
                         </Label>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="246.0" spacing="6.0" styleClass="staff-stat-card">
+                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="257.0" spacing="6.0" styleClass="staff-stat-card">
                      <children>
-                        <Label fx:id="AvailableCopy" text="0" styleClass="staff-stat-value">
+                        <Label fx:id="AvailableCopy" styleClass="staff-stat-value" text="0">
                         </Label>
-                        <Label text="AVAILABLE COPIES" styleClass="staff-stat-caption">
+                        <Label styleClass="staff-stat-caption" text="AVAILABLE COPIES">
                         </Label>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="246.0" spacing="6.0" styleClass="staff-stat-card">
+                  <VBox alignment="CENTER" prefHeight="126.0" prefWidth="257.0" spacing="6.0" styleClass="staff-stat-card">
                      <children>
-                        <Label fx:id="Penalties" text="₱0.00" styleClass="staff-stat-value">
+                        <Label fx:id="Penalties" styleClass="staff-stat-value" text="₱0.00">
                         </Label>
-                        <Label text="PENALTIES" styleClass="staff-stat-caption">
+                        <Label styleClass="staff-stat-caption" text="PENALTIES">
                         </Label>
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <Pane prefHeight="357.0" prefWidth="806.0" styleClass="staff-card staff-content-card">
+            <Pane prefHeight="357.0" prefWidth="806.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-content-card">
                <children>
                   <TableView fx:id="RecentActivityTable" layoutX="14.0" layoutY="64.0" prefHeight="279.0" prefWidth="778.0" styleClass="staff-table">
                      <placeholder><Label text="No recent activity." /></placeholder>
@@ -113,9 +113,9 @@
                         <TableColumn fx:id="ActivityStatusColumn" minWidth="0.0" prefWidth="143.0" text="Status" />
                      </columns>
                   </TableView>
-                  <Label layoutX="14.0" layoutY="7.0" prefHeight="44.0" prefWidth="434.0" text="Recent activity" styleClass="staff-section-title">
+                  <Label layoutX="14.0" layoutY="7.0" prefHeight="44.0" prefWidth="434.0" styleClass="staff-section-title" text="Recent activity">
                   </Label>
-                  <Separator layoutX="14.0" layoutY="44.0" prefHeight="14.0" prefWidth="1022.0">
+                  <Separator layoutX="14.0" layoutY="44.0" prefHeight="14.0" prefWidth="778.0">
                      <padding>
                         <Insets left="2.0" />
                      </padding>

@@ -34,7 +34,7 @@
                         <Insets top="20.0" />
                      </VBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button staff-nav-active" text="Members">
+                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" styleClass="staff-nav-button staff-nav-active" text="Members">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
@@ -63,7 +63,7 @@
       </VBox>
       <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="98.0" prefWidth="806.0" spacing="2.0" styleClass="staff-card staff-header-card">
+            <VBox prefHeight="132.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-header-card">
                <padding>
                   <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
                </padding>
@@ -76,29 +76,29 @@
             </VBox>
          </children>
       </VBox>
-      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" styleClass="staff-card staff-content-card">
+      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-content-card">
          <children>
-            <TableView fx:id="MemberTable" layoutX="18.0" layoutY="86.0" prefHeight="398.0" prefWidth="770.0" styleClass="staff-table">
+            <TableView fx:id="MemberTable" layoutX="18.0" layoutY="86.0" prefHeight="398.0" prefWidth="777.0" styleClass="staff-table">
                <columns>
-                  <TableColumn fx:id="MemberIdColumn" prefWidth="130.0" text="Member ID" />
-                  <TableColumn fx:id="MemberNameColumn" minWidth="0.0" prefWidth="235.0" text="Name" />
-                  <TableColumn fx:id="Member_TypeColumn" minWidth="0.0" prefWidth="115.0" text="Type" />
-                  <TableColumn fx:id="BorrowedColumn" minWidth="0.0" prefWidth="130.0" text="Borrowed" />
-                  <TableColumn fx:id="PenaltyColumn" minWidth="0.0" prefWidth="160.0" text="Penalty" />
+                  <TableColumn fx:id="MemberIdColumn" prefWidth="135.20001220703125" text="Member ID" />
+                  <TableColumn fx:id="MemberNameColumn" minWidth="0.0" prefWidth="293.6000061035156" text="Name" />
+                  <TableColumn fx:id="Member_TypeColumn" minWidth="0.0" prefWidth="114.4000244140625" text="Type" />
+                  <TableColumn fx:id="BorrowedColumn" minWidth="0.0" prefWidth="103.20001220703125" text="Borrowed" />
+                  <TableColumn fx:id="PenaltyColumn" minWidth="0.0" prefWidth="126.4000244140625" text="Penalty" />
                </columns>
             </TableView>
-            <TextField fx:id="MemberSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="238.0" promptText="Search by name or member ID">
+            <TextField fx:id="MemberSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="252.0" promptText="Search by name or member ID">
                <padding>
                   <Insets left="14.0" right="14.0" />
                </padding>
             </TextField>
-            <Button layoutX="270.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddMember" prefHeight="40.0" prefWidth="115.0" styleClass="staff-primary-button" text="+ Add member">
+            <Button layoutX="517.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddMember" prefHeight="40.0" prefWidth="134.0" styleClass="staff-primary-button" text="+ Add member">
             </Button>
-            <Button fx:id="Remove_Member" layoutX="630.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveMember" prefHeight="40.0" prefWidth="140.0" styleClass="staff-danger-button" text="- Remove member">
+            <Button fx:id="Remove_Member" layoutX="658.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveMember" prefHeight="40.0" prefWidth="134.0" styleClass="staff-danger-button" text="- Remove member">
             </Button>
-            <Button fx:id="Clear_Penalty" layoutX="510.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleClearPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Clear penalty">
+            <Button fx:id="Clear_Penalty" layoutX="397.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleClearPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Clear penalty" textFill="#64748b">
             </Button>
-            <Button fx:id="Add_Penalty" layoutX="390.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Add penalty">
+            <Button fx:id="Add_Penalty" layoutX="277.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddPenalty" prefHeight="40.0" prefWidth="112.0" styleClass="staff-secondary-button" text="Add penalty" textFill="#64748b">
             </Button>
          </children>
       </Pane>

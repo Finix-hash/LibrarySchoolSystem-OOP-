@@ -39,7 +39,7 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button staff-nav-active" text="Books">
+                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" styleClass="staff-nav-button staff-nav-active" text="Books">
                      <VBox.margin>
                         <Insets top="7.0" />
                      </VBox.margin>
@@ -63,7 +63,7 @@
       </VBox>
       <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="98.0" prefWidth="806.0" spacing="2.0" styleClass="staff-card staff-header-card">
+            <VBox prefHeight="113.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-header-card">
                <padding>
                   <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
                </padding>
@@ -76,7 +76,7 @@
             </VBox>
          </children>
       </VBox>
-      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" styleClass="staff-card staff-content-card">
+      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-content-card">
          <children>
             <TableView fx:id="BookTable" layoutX="18.0" layoutY="86.0" prefHeight="398.0" prefWidth="770.0" styleClass="staff-table">
                <columns>
@@ -88,16 +88,16 @@
                   <TableColumn fx:id="StatusBookColumn" minWidth="0.0" prefWidth="90.0" text="Status" />
                </columns>
             </TableView>
-            <TextField fx:id="BookSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="350.0" promptText="Search by title, author or ISBN">
+            <TextField fx:id="BookSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="361.0" promptText="Search by title, author or ISBN">
                <padding>
                   <Insets left="14.0" right="14.0" />
                </padding>
             </TextField>
-            <Button layoutX="380.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddBooks" prefHeight="40.0" prefWidth="110.0" styleClass="staff-primary-button" text="+ Add book">
+            <Button layoutX="526.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddBooks" prefHeight="40.0" prefWidth="126.0" styleClass="staff-primary-button" text="+ Add book">
             </Button>
-            <Button layoutX="620.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveBook" prefHeight="40.0" prefWidth="150.0" styleClass="staff-danger-button" text="- Remove book">
+            <Button layoutX="662.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveBook" prefHeight="40.0" prefWidth="126.0" styleClass="staff-danger-button" text="- Remove book">
             </Button>
-            <Button layoutX="500.0" layoutY="29.0" mnemonicParsing="false" onAction="#editCopies" prefHeight="40.0" prefWidth="110.0" styleClass="staff-secondary-button" text="Edit copies">
+            <Button layoutX="389.0" layoutY="29.0" mnemonicParsing="false" onAction="#editCopies" prefHeight="40.0" prefWidth="126.0" styleClass="staff-secondary-button" text="Edit copies">
             </Button>
          </children>
       </Pane>

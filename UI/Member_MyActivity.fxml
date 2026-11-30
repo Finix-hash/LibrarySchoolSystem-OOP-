@@ -7,7 +7,6 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
@@ -20,38 +19,36 @@
    <children>
       <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" style="-fx-background-color: white; -fx-background-radius: 16;">
          <padding><Insets bottom="20.0" left="16.0" right="16.0" top="22.0" /></padding>
-         <effect><DropShadow offsetY="2.0" /></effect>
          <children>
             <Label text="SCHOOL" textFill="#2b2b2b"><font><Font name="Arial Black" size="17.0" /></font></Label>
             <Label text="LIBRARY" textFill="#2b2b2b"><font><Font name="Arial Black" size="17.0" /></font></Label>
             <Label text="Member Portal" textFill="#1e4a8a"><font><Font name="Arial Black" size="14.0" /></font></Label>
             <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
-               <VBox.margin><Insets top="14.0" bottom="10.0" /></VBox.margin>
+               <VBox.margin><Insets bottom="10.0" top="14.0" /></VBox.margin>
             </Separator>
-            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="Profile" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;">
+            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14; -fx-cursor: hand;" text="Profile">
                <VBox.margin><Insets top="6.0" /></VBox.margin>
             </Button>
-            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="Overview" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;">
+            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Overview">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
             </Button>
-            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="Browse books" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;">
+            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="Browse books">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
             </Button>
-            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" text="My activity" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;">
+            <Button onAction="#handleMenuNavigation" prefHeight="40.0" prefWidth="178.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" text="My activity">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
             </Button>
             <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
-            <Button onAction="#handleLogout" prefHeight="46.0" prefWidth="178.0" text="Log Out" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;">
+            <Button onAction="#handleLogout" prefHeight="46.0" prefWidth="178.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15; -fx-cursor: hand;" text="Log Out">
                <VBox.margin><Insets top="18.0" /></VBox.margin>
             </Button>
          </children>
       </VBox>
 
-      <VBox layoutX="245.0" layoutY="19.0" prefHeight="633.0" prefWidth="806.0" spacing="18.0">
+      <VBox layoutX="245.0" layoutY="19.0" prefHeight="623.0" prefWidth="806.0" spacing="18.0">
          <children>
-            <VBox prefHeight="103.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;">
+            <VBox prefHeight="104.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;">
                <padding><Insets bottom="16.0" left="24.0" right="24.0" top="16.0" /></padding>
-               <effect><DropShadow offsetY="2.0" /></effect>
                <children>
                   <Label prefHeight="52.0" prefWidth="760.0" text="My Activity">
                      <font><Font name="Arial Black" size="36.0" /></font>
@@ -62,13 +59,12 @@
                </children>
             </VBox>
 
-            <VBox prefHeight="246.0" prefWidth="806.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16;" VBox.vgrow="ALWAYS">
+            <VBox prefHeight="209.0" prefWidth="806.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16;" VBox.vgrow="ALWAYS">
                <padding><Insets bottom="12.0" left="14.0" right="14.0" top="10.0" /></padding>
-               <effect><DropShadow offsetY="2.0" /></effect>
                <children>
                   <Label text="Currently borrowed" textFill="#1e293b"><font><Font name="System Bold" size="22.0" /></font></Label>
                   <Separator />
-                  <TableView fx:id="ActivityCurrentTable" id="ActivityCurrentTable" prefHeight="164.0" prefWidth="778.0" VBox.vgrow="ALWAYS">
+                  <TableView id="ActivityCurrentTable" fx:id="ActivityCurrentTable" prefHeight="164.0" prefWidth="778.0" VBox.vgrow="ALWAYS">
                      <placeholder><Label text="No books are currently borrowed." textFill="#64748b" /></placeholder>
                      <columns>
                         <TableColumn fx:id="ActivityCurrentTitleColumn" prefWidth="380.0" text="Title" />
@@ -79,13 +75,12 @@
                </children>
             </VBox>
 
-            <VBox prefHeight="246.0" prefWidth="806.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16;" VBox.vgrow="ALWAYS">
+            <VBox prefHeight="209.0" prefWidth="806.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16;" VBox.vgrow="ALWAYS">
                <padding><Insets bottom="12.0" left="14.0" right="14.0" top="10.0" /></padding>
-               <effect><DropShadow offsetY="2.0" /></effect>
                <children>
                   <Label text="Borrowing history" textFill="#1e293b"><font><Font name="System Bold" size="22.0" /></font></Label>
                   <Separator />
-                  <TableView fx:id="ActivityHistoryTable" id="ActivityHistoryTable" prefHeight="164.0" prefWidth="778.0" VBox.vgrow="ALWAYS">
+                  <TableView id="ActivityHistoryTable" fx:id="ActivityHistoryTable" prefHeight="164.0" prefWidth="778.0" VBox.vgrow="ALWAYS">
                      <placeholder><Label text="No returned books yet." textFill="#64748b" /></placeholder>
                      <columns>
                         <TableColumn fx:id="ActivityHistoryTitleColumn" prefWidth="380.0" text="Title" />
