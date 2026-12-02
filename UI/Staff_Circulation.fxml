@@ -13,95 +13,175 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="656.0" prefWidth="1065.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
+<AnchorPane maxWidth="1547.0" minWidth="1547.0" prefHeight="790.0" prefWidth="1547.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
    <stylesheets><URL value="@login.css" /></stylesheets>
    <children>
-      <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" styleClass="staff-sidebar">
-         <padding><Insets bottom="20.0" left="16.0" right="16.0" top="22.0" /></padding>
-         <children>
-            <Label styleClass="staff-brand-label" text="SCHOOL" />
-            <Label styleClass="staff-brand-label" text="LIBRARY" />
-            <Label styleClass="staff-portal-label" text="Staff Portal" />
-            <Separator prefWidth="178.0"><VBox.margin><Insets bottom="10.0" top="14.0" /></VBox.margin></Separator>
-            <Button maxWidth="Infinity" onAction="#handleStaffMenuNavigation" prefHeight="40.0" styleClass="staff-nav-button" text="Overview">
-               <VBox.margin><Insets top="6.0" /></VBox.margin>
-            </Button>
-            <Button maxWidth="Infinity" onAction="#handleStaffMenuNavigation" prefHeight="40.0" styleClass="staff-nav-button" text="Members">
-               <VBox.margin><Insets top="8.0" /></VBox.margin>
-            </Button>
-            <Button maxWidth="Infinity" onAction="#handleStaffMenuNavigation" prefHeight="40.0" styleClass="staff-nav-button" text="Books">
-               <VBox.margin><Insets top="8.0" /></VBox.margin>
-            </Button>
-            <Button maxWidth="Infinity" onAction="#handleStaffMenuNavigation" prefHeight="40.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" styleClass="staff-nav-button staff-nav-active" text="Circulation">
-               <VBox.margin><Insets top="8.0" /></VBox.margin>
-            </Button>
-            <Pane VBox.vgrow="ALWAYS" />
-            <Button maxWidth="Infinity" onAction="#handleStaffLogout" prefHeight="46.0" styleClass="staff-logout-button" text="Log Out" />
-         </children>
-      </VBox>
 
-      <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0">
-         <children>
-            <VBox prefHeight="103.0" prefWidth="806.0" spacing="4.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 22; -fx-padding: 20 28 20 28;" styleClass="staff-card staff-header-card">
-               <padding><Insets bottom="16.0" left="24.0" right="24.0" top="16.0" /></padding>
-               <children>
-                  <Label styleClass="staff-page-title" text="Circulation" />
-                  <Label styleClass="staff-page-subtitle" text="Lend books to members and record returns." />
-               </children>
-            </VBox>
-         </children>
-      </VBox>
+      <VBox layoutX="786.0" layoutY="127.0" prefHeight="103.0" prefWidth="806.0" />
 
-      <HBox layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" spacing="16.0">
+      <HBox layoutX="305.0" layoutY="191.0" prefHeight="575.0" prefWidth="1220.0" spacing="16.0">
          <children>
-            <VBox prefHeight="502.0" prefWidth="234.0" spacing="12.0" styleClass="staff-card">
-               <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+            <VBox prefHeight="575.0" prefWidth="365.0" spacing="12.0" styleClass="staff-card">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
                <children>
-                  <Label styleClass="staff-section-title" text="Lend a book" />
-                  <Label styleClass="staff-page-subtitle" text="Enter the member ID and book ISBN." wrapText="true" />
-                  <Separator />
-                  <Label styleClass="staff-form-label" text="Member ID" />
-                  <TextField fx:id="BorrowMemberIdField" prefHeight="40.0" promptText="Enter member ID" />
-                  <Label styleClass="staff-form-label" text="Book ISBN">
-                     <VBox.margin><Insets top="4.0" /></VBox.margin>
+                  <Label style="-fx-font-size: 30;" styleClass="staff-section-title" text="Lend a book">
+                     <font>
+                        <Font size="30.0" />
+                     </font>
                   </Label>
-                  <TextField fx:id="BorrowBookIsbnField" prefHeight="40.0" promptText="Enter book ISBN" />
-                  <Button maxWidth="Infinity" onAction="#handleAssignBorrow" prefHeight="44.0" styleClass="staff-primary-button" text="Assign borrow">
-                     <VBox.margin><Insets top="10.0" /></VBox.margin>
+                  <Label style="-fx-font-size: 16;" styleClass="staff-page-subtitle" text="Enter the member ID and book ISBN." wrapText="true">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="-10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Separator />
+                  <Label style="-fx-font-size: 20;" styleClass="staff-form-label" text="Member ID">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="BorrowMemberIdField" prefHeight="45.0" prefWidth="382.0" promptText="Enter member ID" style="-fx-font-size: 17;" />
+                  <Label style="-fx-font-size: 20;" styleClass="staff-form-label" text="Book ISBN">
+                     <VBox.margin>
+                        <Insets top="4.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="BorrowBookIsbnField" prefHeight="45.0" promptText="Enter book ISBN" style="-fx-font-size: 17;" />
+                  <Button maxWidth="Infinity" onAction="#handleAssignBorrow" prefHeight="55.0" style="-fx-font-size: 18;" styleClass="staff-primary-button" text="Assign borrow">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
                   </Button>
                </children>
             </VBox>
-
-            <VBox prefHeight="502.0" prefWidth="535.0" spacing="16.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 22; -fx-padding: 24 24 24 24;" styleClass="staff-card staff-circulation-table-card" HBox.hgrow="ALWAYS">
-               <padding><Insets bottom="18.0" left="18.0" right="18.0" top="18.0" /></padding>
+      
+                  <VBox prefHeight="575.0" prefWidth="842.0" spacing="16.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 22; -fx-padding: 24 24 24 24;" styleClass="staff-card staff-circulation-table-card" HBox.hgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+               </padding>
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="12.0">
                      <children>
-                        <Label styleClass="staff-section-title" text="Borrow records" HBox.hgrow="ALWAYS" />
-                        <ComboBox fx:id="CirculationFilter" prefHeight="40.0" prefWidth="175.0" promptText="Currently borrowed" style="-fx-background-color: FFFFFF; -fx-border-color: CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-weight: bold; -fx-font-size: 13;">
+                        <Label prefHeight="46.0" prefWidth="238.0" style="-fx-font-size: 30;" styleClass="staff-section-title" text="Borrow records" HBox.hgrow="ALWAYS">
+                           <font>
+                              <Font size="30.0" />
+                           </font>
+                        </Label>
+                        <ComboBox fx:id="CirculationFilter" prefHeight="46.0" prefWidth="257.0" promptText="Currently borrowed" style="-fx-background-color: FFFFFF; -fx-border-color: CBD5E1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-weight: bold; -fx-font-size: 17;">
                            <HBox.margin>
-                              <Insets left="23.0" />
-                           </HBox.margin></ComboBox>
-                        <Button onAction="#handleMarkReturned" prefHeight="34.0" prefWidth="147.0" style="-fx-background-color: #93B4F5; -fx-text-fill: FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" styleClass="staff-secondary-button" text="Mark returned" textFill="WHITE">
+                              <Insets left="113.0" />
+                           </HBox.margin>
+                        </ComboBox>
+                        <Button onAction="#handleMarkReturned" prefHeight="39.0" prefWidth="162.0" style="-fx-background-color: #1d4ed8; -fx-text-fill: FFFFFF; -fx-font-size: 17; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" styleClass="staff-secondary-button" text="Mark returned" textFill="WHITE">
                            <HBox.margin>
                               <Insets />
-                           </HBox.margin></Button>
+                           </HBox.margin>
+                        </Button>
                      </children>
                   </HBox>
-                  <TableView fx:id="CirculationTable" prefHeight="410.0" prefWidth="499.0" styleClass="staff-table" VBox.vgrow="ALWAYS">
-                     <placeholder><Label text="No borrow records to show." /></placeholder>
+                  <TableView fx:id="CirculationTable" prefHeight="410.0" prefWidth="499.0" style="-fx-font-size: 17;" styleClass="staff-table" VBox.vgrow="ALWAYS">
+                     <placeholder>
+                        <Label text="No borrow records to show." />
+                     </placeholder>
                      <columns>
-                        <TableColumn fx:id="CirculationMemberIdColumn" prefWidth="93.59997367858887" text="Member ID" />
-                        <TableColumn fx:id="CirculationMemberTypeColumn" prefWidth="85.59998321533203" text="Type" />
-                        <TableColumn fx:id="CirculationBookColumn" prefWidth="128.00006103515625" text="Book" />
-                        <TableColumn fx:id="CirculationIsbnColumn" prefWidth="96.7999267578125" text="ISBN" />
-                        <TableColumn fx:id="CirculationStatusColumn" prefWidth="97.60006713867188" text="Status" />
+                        <TableColumn fx:id="CirculationMemberIdColumn" prefWidth="101.06670951843262" style="-fx-font-size: 17;" text="Member ID" />
+                        <TableColumn fx:id="CirculationMemberTypeColumn" prefWidth="126.13336181640625" style="-fx-font-size: 17;" text="Type" />
+                        <TableColumn fx:id="CirculationBookColumn" prefWidth="275.4665832519531" style="-fx-font-size: 17;" text="Book" />
+                        <TableColumn fx:id="CirculationIsbnColumn" prefWidth="141.5999755859375" style="-fx-font-size: 17;" text="ISBN" />
+                        <TableColumn fx:id="CirculationStatusColumn" prefWidth="159.4666748046875" style="-fx-font-size: 17;" text="Status" />
                      </columns>
                   </TableView>
                </children>
             </VBox>
          </children>
       </HBox>
+      <VBox layoutX="23.0" layoutY="25.0" prefHeight="740.0" prefWidth="257.0" style="-fx-background-color: White; -fx-background-radius: 16;">
+         <padding>
+            <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
+         </padding>
+         <children>
+            <Label prefHeight="51.0" prefWidth="183.0" text="SCHOOL " textFill="#2b2b2b">
+               <font>
+                  <Font name="Arial Black" size="30.0" />
+               </font>
+            </Label>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="54.0" prefWidth="195.0" text="LIBRARY" textFill="#2b2b2b">
+               <font>
+                  <Font name="Arial Black" size="30.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="-10.0" />
+               </VBox.margin>
+            </Label>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="37.0" prefWidth="270.0" text="Member Portal" textFill="#1e4a8a">
+               <font>
+                  <Font name="Arial Black" size="20.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="-5.0" />
+               </VBox.margin>
+            </Label>
+            <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </Separator>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
+               <VBox.margin>
+                  <Insets top="6.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="System Bold" size="19.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Button>
+            <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
+               <VBox.margin>
+                  <Insets top="18.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+      <VBox layoutX="304.0" layoutY="25.0" prefHeight="147.0" prefWidth="1218.0" spacing="4.0" style="-fx-background-color: FFFFFF; -fx-background-radius: 22; -fx-padding: 20 28 20 28;" styleClass="staff-card staff-header-card">
+         <padding>
+            <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+         </padding>
+         <children>
+            <Label style="-fx-font-size: 40;" styleClass="staff-page-title" text="Circulation">
+               <font>
+                  <Font size="30.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Label>
+            <Label style="-fx-font-size: 20;" styleClass="staff-page-subtitle" text="Lend books to members and record returns." />
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

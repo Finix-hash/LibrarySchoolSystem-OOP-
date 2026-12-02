@@ -11,95 +11,118 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="656.0" prefWidth="1065.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
+<AnchorPane id="AnchorPane" prefHeight="790.0" prefWidth="1547.0" styleClass="staff-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
       <stylesheets><URL value="@login.css" /></stylesheets>
    <children>
-      <VBox layoutX="14.0" layoutY="17.0" prefHeight="623.0" prefWidth="210.0" styleClass="staff-sidebar">
-         <padding>
-            <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
-         </padding>
+      <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0" spacing="18.0" />
+      <Pane layoutX="303.0" layoutY="192.0" prefHeight="575.0" prefWidth="1222.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-content-card">
          <children>
-            <Label prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="SCHOOL ">
-            </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="86.0" styleClass="staff-brand-label" text="LIBRARY">
-            </Label>
-            <Label layoutX="26.0" layoutY="32.0" prefHeight="26.0" prefWidth="173.0" styleClass="staff-portal-label" text="Staff Portal">
-            </Label>
-            <VBox prefHeight="507.0" prefWidth="178.0">
-               <children>
-                  <Separator prefWidth="200.0" />
-                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="178.0" styleClass="staff-nav-button" text="Overview">
-                     <VBox.margin>
-                        <Insets top="20.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button" text="Members">
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="91.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 13; -fx-cursor: hand;" styleClass="staff-nav-button staff-nav-active" text="Books">
-                     <VBox.margin>
-                        <Insets top="7.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="136.0" mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="40.0" prefWidth="179.0" styleClass="staff-nav-button" text="Circulation">
-                     <VBox.margin>
-                        <Insets top="7.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button layoutX="10.0" layoutY="205.0" mnemonicParsing="false" onAction="#handleStaffLogout" prefHeight="46.0" prefWidth="178.0" styleClass="staff-logout-button" text="Log Out">
-                     <VBox.margin>
-                        <Insets top="217.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </VBox>
-         </children>
-      </VBox>
-      <VBox layoutX="245.0" layoutY="17.0" prefHeight="103.0" prefWidth="806.0" spacing="18.0">
-         <children>
-            <VBox prefHeight="113.0" prefWidth="806.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-header-card">
-               <padding>
-                  <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
-               </padding>
-               <children>
-                  <Label prefHeight="44.0" prefWidth="323.0" styleClass="staff-page-title" text="Books">
-                  </Label>
-                  <Label styleClass="staff-page-subtitle" text="Manage the catalogue and its inventory.">
-                  </Label>
-               </children>
-            </VBox>
-         </children>
-      </VBox>
-      <Pane layoutX="245.0" layoutY="137.0" prefHeight="502.0" prefWidth="806.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-content-card">
-         <children>
-            <TableView fx:id="BookTable" layoutX="18.0" layoutY="86.0" prefHeight="398.0" prefWidth="770.0" styleClass="staff-table">
+            <TableView fx:id="BookTable" layoutX="18.0" layoutY="92.0" prefHeight="465.0" prefWidth="1188.0" style="-fx-font-size: 17; -fx-background-radius: 10; -fx-border-radius: 10;" styleClass="staff-table">
                <columns>
-                  <TableColumn fx:id="TitleBookColumn" prefWidth="230.0" text="Title" />
-                  <TableColumn fx:id="AuthorBookColumn" minWidth="0.0" prefWidth="175.0" text="Author" />
-                  <TableColumn fx:id="ISBNColumn" minWidth="0.0" prefWidth="125.0" text="ISBN" />
-                  <TableColumn fx:id="AvailableBookColumn" minWidth="0.0" prefWidth="85.0" text="Available" />
-                  <TableColumn fx:id="TotalBookColumn" minWidth="0.0" prefWidth="65.0" text="Total" />
-                  <TableColumn fx:id="StatusBookColumn" minWidth="0.0" prefWidth="90.0" text="Status" />
+                  <TableColumn fx:id="TitleBookColumn" prefWidth="365.8666076660156" style="-fx-font-size: 17;" text="Title" />
+                  <TableColumn fx:id="AuthorBookColumn" minWidth="0.0" prefWidth="340.533447265625" style="-fx-font-size: 17;" text="Author" />
+                  <TableColumn fx:id="ISBNColumn" minWidth="0.0" prefWidth="137.60003662109375" style="-fx-font-size: 17;" text="ISBN" />
+                  <TableColumn fx:id="AvailableBookColumn" minWidth="0.0" prefWidth="137.0665283203125" style="-fx-font-size: 17;" text="Available" />
+                  <TableColumn fx:id="TotalBookColumn" minWidth="0.0" prefWidth="100.2666015625" style="-fx-font-size: 17;" text="Total" />
+                  <TableColumn fx:id="StatusBookColumn" minWidth="0.0" prefWidth="110.9332275390625" style="-fx-font-size: 17;" text="Status" />
                </columns>
             </TableView>
-            <TextField fx:id="BookSearchField" layoutX="18.0" layoutY="27.0" prefHeight="44.0" prefWidth="361.0" promptText="Search by title, author or ISBN">
+            <TextField fx:id="BookSearchField" layoutX="17.0" layoutY="21.0" prefHeight="55.0" prefWidth="712.0" promptText="Search by title, author or ISBN" style="-fx-font-size: 17;">
                <padding>
                   <Insets left="14.0" right="14.0" />
                </padding>
             </TextField>
-            <Button layoutX="526.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleAddBooks" prefHeight="40.0" prefWidth="126.0" styleClass="staff-primary-button" text="+ Add book">
+            <Button layoutX="919.0" layoutY="21.0" mnemonicParsing="false" onAction="#handleAddBooks" prefHeight="55.0" prefWidth="137.0" style="-fx-font-size: 14;" styleClass="staff-primary-button" text="+ Add book">
             </Button>
-            <Button layoutX="662.0" layoutY="29.0" mnemonicParsing="false" onAction="#handleRemoveBook" prefHeight="40.0" prefWidth="126.0" styleClass="staff-danger-button" text="- Remove book">
+            <Button layoutX="1071.0" layoutY="20.0" mnemonicParsing="false" onAction="#handleRemoveBook" prefHeight="55.0" prefWidth="137.0" style="-fx-font-size: 14;" styleClass="staff-danger-button" text="- Remove book">
             </Button>
-            <Button layoutX="389.0" layoutY="29.0" mnemonicParsing="false" onAction="#editCopies" prefHeight="40.0" prefWidth="126.0" styleClass="staff-secondary-button" text="Edit copies">
+            <Button layoutX="761.0" layoutY="21.0" mnemonicParsing="false" onAction="#editCopies" prefHeight="55.0" prefWidth="137.0" style="-fx-font-size: 14;" styleClass="staff-secondary-button" text="Edit copies">
             </Button>
          </children>
       </Pane>
+      <VBox layoutX="303.0" layoutY="25.0" prefHeight="147.0" prefWidth="1221.0" spacing="2.0" style="-fx-background-color: white; -fx-background-radius: 16;" styleClass="staff-card staff-header-card">
+         <padding>
+            <Insets bottom="16.0" left="24.0" right="24.0" top="16.0" />
+         </padding>
+         <children>
+            <Label prefHeight="44.0" prefWidth="323.0" style="-fx-font-size: 40;" styleClass="staff-page-title" text="Books">
+               <font>
+                  <Font size="40.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Label style="-fx-font-size: 20;" styleClass="staff-page-subtitle" text="Manage the catalogue and its inventory.">
+                  </Label>
+         </children>
+      </VBox>
+      <VBox layoutX="22.0" layoutY="24.0" prefHeight="742.0" prefWidth="257.0" style="-fx-background-color: White; -fx-background-radius: 16;">
+         <padding>
+            <Insets bottom="20.0" left="16.0" right="16.0" top="22.0" />
+         </padding>
+         <children>
+            <Label prefHeight="51.0" prefWidth="183.0" text="SCHOOL " textFill="#2b2b2b">
+               <font>
+                  <Font name="Arial Black" size="30.0" />
+               </font>
+            </Label>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="54.0" prefWidth="195.0" text="LIBRARY" textFill="#2b2b2b">
+               <font>
+                  <Font name="Arial Black" size="30.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="-10.0" />
+               </VBox.margin>
+            </Label>
+            <Label layoutX="26.0" layoutY="32.0" prefHeight="37.0" prefWidth="270.0" text="Member Portal" textFill="#1e4a8a">
+               <font>
+                  <Font name="Arial Black" size="20.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="-5.0" />
+               </VBox.margin>
+            </Label>
+            <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </Separator>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
+               <VBox.margin>
+                  <Insets top="6.0" />
+               </VBox.margin>
+               <font>
+                  <Font name="System Bold" size="19.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
+               <VBox.margin>
+                  <Insets top="8.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="17.0" />
+               </font>
+            </Button>
+            <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
+               <VBox.margin>
+                  <Insets top="18.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>
