@@ -15,7 +15,7 @@ Othello|William Shakespeare|LIB-0011|6|8
 Dracula|Bram Stoker|LIB-0012|7|7
 Gulliver's Travels|Jonathan Swift|LIB-0013|8|9
 Don Quijote de la Mancha|Miguel de Cervantes Saavedra|LIB-0014|2|4
-The Art of War|å­æ­¦ (Sun Tzu)|LIB-0015|3|3
+The Art of War|å­æ­¦ (Sun Tzu)|LIB-0015|2|3
 A Study in Scarlet|Arthur Conan Doyle|LIB-0016|4|5
 The Wind in the Willows|Kenneth Grahame|LIB-0017|5|7
 Anna Karenina|Leo Tolstoy|LIB-0018|6|6
@@ -200,4 +200,4 @@ The Master and Margarita|Mikhail Bulgakov|LIB-0196|2|3
 Sylvie and Bruno|Lewis Carroll|LIB-0197|3|5
 The reluctant dragon|Kenneth Grahame|LIB-0198|4|4
 The Story of Doctor Dolittle|Hugh Lofting|LIB-0199|5|6
-The Well at the World's End|William Morris|LIB-0200|6|8
+The Well at the World's End|William Morris|LIB-0200|5|8

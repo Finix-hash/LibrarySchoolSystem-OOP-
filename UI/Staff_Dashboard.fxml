@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="790.0" prefWidth="1547.0" style="-fx-background-color: #8fa8c7;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.MemberMenu_Controller">
+<AnchorPane id="AnchorPane" prefHeight="790.0" prefWidth="1547.0" style="-fx-background-color: #8fa8c7;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UI.Staff_MemberController">
    <stylesheets>
       <URL value="@login.css" />
    </stylesheets>
@@ -47,26 +47,26 @@
             <Separator prefWidth="178.0" style="-fx-background-color: #c5c9d1;">
                <VBox.margin><Insets bottom="10.0" top="10.0" /></VBox.margin>
             </Separator>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
                <VBox.margin><Insets top="6.0" /></VBox.margin>
                <font>
                   <Font name="System Bold" size="19.0" />
                </font>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
                <VBox.margin><Insets top="8.0" /></VBox.margin>
                <font>
                   <Font size="17.0" />
                </font>
             </Button>
             <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#handleLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
+            <Button mnemonicParsing="false" onAction="#handleStaffLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
                <VBox.margin><Insets top="18.0" /></VBox.margin>
             </Button>
          </children>
@@ -97,7 +97,7 @@
                <children>
                   <VBox id="BooksBorrowedCard" alignment="CENTER" prefHeight="160.0" prefWidth="400.0" spacing="6.0">
                      <children>
-                        <Label fx:id="Overview_BooksBorrowed" style="-fx-text-fill: #1d4ed8;" text="0">
+                        <Label fx:id="RegisteredMember" style="-fx-text-fill: #1d4ed8;" text="0">
                            <font>
                               <Font name="System Bold" size="40.0" />
                            </font>
@@ -116,7 +116,7 @@
                   </VBox>
                   <VBox id="BorrowsRemainingCard" alignment="CENTER" layoutX="10.0" layoutY="10.0" prefHeight="140.0" prefWidth="400.0" spacing="6.0">
                      <children>
-                        <Label fx:id="Overview_BorrowsRemaining" style="-fx-text-fill: #1d4ed8;" text="0">
+                        <Label fx:id="AvailableCopy" style="-fx-text-fill: #1d4ed8;" text="0">
                            <font>
                               <Font name="System Bold" size="40.0" />
                            </font>
@@ -135,7 +135,7 @@
                   </VBox>
                   <VBox id="PenaltyBalanceCard" alignment="CENTER" layoutX="275.0" layoutY="10.0" prefHeight="140.0" prefWidth="400.0" spacing="6.0">
                      <children>
-                        <Label fx:id="Penalty_Balance" style="-fx-text-fill: #1d4ed8;" text="₱0.00">
+                        <Label fx:id="Penalties" style="-fx-text-fill: #1d4ed8;" text="₱0.00">
                            <font>
                               <Font name="System Bold" size="40.0" />
                            </font>
@@ -159,13 +159,13 @@
             </HBox>
             <Pane prefHeight="395.0" prefWidth="1219.0" style="-fx-background-color: white; -fx-background-radius: 16;">
                <children>
-                  <TableView id="CurrentlyBorrowedTable" fx:id="CurrentlyBorrowedTable" layoutX="14.0" layoutY="64.0" prefHeight="322.0" prefWidth="1188.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 18;">
+                  <TableView id="CurrentlyBorrowedTable" fx:id="RecentActivityTable" layoutX="14.0" layoutY="64.0" prefHeight="322.0" prefWidth="1188.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 18;">
                      <placeholder><Label text="No books are currently borrowed." textFill="#64748b" /></placeholder>
                      <columns>
-                        <TableColumn fx:id="BorrowedTitleColumn" prefWidth="165.60003662109375" style="-fx-font-size: 17px;" text="Member ID" />
-                        <TableColumn fx:id="BorrowedISBNColumn" minWidth="0.0" prefWidth="397.066650390625" style="-fx-font-size: 17;" text="Member Name" />
-                        <TableColumn fx:id="BorrowedStatusColumn" minWidth="0.0" prefWidth="430.93341064453125" style="-fx-font-size: 17;" text="Book" />
-                        <TableColumn fx:id="BorrowedStatusColumn1" minWidth="0.0" prefWidth="192.2667236328125" style="-fx-font-size: 17;" text="Status" />
+                        <TableColumn fx:id="ActivityMemberIdColumn" prefWidth="165.60003662109375" style="-fx-font-size: 17px;" text="Member ID" />
+                        <TableColumn fx:id="ActivityMemberNameColumn" minWidth="0.0" prefWidth="397.066650390625" style="-fx-font-size: 17;" text="Member Name" />
+                        <TableColumn fx:id="ActivityBookColumn" minWidth="0.0" prefWidth="430.93341064453125" style="-fx-font-size: 17;" text="Book" />
+                        <TableColumn fx:id="ActivityStatusColumn" minWidth="0.0" prefWidth="192.2667236328125" style="-fx-font-size: 17;" text="Status" />
                      </columns>
                   </TableView>
                   <Label layoutX="14.0" layoutY="7.0" prefHeight="44.0" prefWidth="434.0" text="Recent activity">

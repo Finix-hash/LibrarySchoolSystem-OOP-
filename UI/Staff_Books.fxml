@@ -90,7 +90,7 @@
                   <Insets bottom="10.0" top="10.0" />
                </VBox.margin>
             </Separator>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Overview">
                <VBox.margin>
                   <Insets top="6.0" />
                </VBox.margin>
@@ -98,17 +98,17 @@
                   <Font name="System Bold" size="19.0" />
                </font>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Members">
                <VBox.margin>
                   <Insets top="8.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #dbe7fb; -fx-border-color: #1d4ed8; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1d4ed8; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Books">
                <VBox.margin>
                   <Insets top="8.0" />
                </VBox.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
+            <Button mnemonicParsing="false" onAction="#handleStaffMenuNavigation" prefHeight="55.0" prefWidth="250.0" style="-fx-background-color: #f8fafc; -fx-border-color: #d5dce6; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 17; -fx-cursor: hand;" text="Circulation">
                <VBox.margin>
                   <Insets top="8.0" />
                </VBox.margin>
@@ -117,7 +117,7 @@
                </font>
             </Button>
             <Pane maxHeight="100000.0" prefHeight="0.0" VBox.vgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#handleLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
+            <Button mnemonicParsing="false" onAction="#handleStaffLogout" prefHeight="60.0" prefWidth="250.0" style="-fx-background-color: #1d4ed8; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 20; -fx-cursor: hand;" text="Log Out">
                <VBox.margin>
                   <Insets top="18.0" />
                </VBox.margin>
